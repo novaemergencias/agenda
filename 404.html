@@ -209,10 +209,10 @@ function setTema(t) {
   if (barb) document.querySelector('meta[name=theme-color]').setAttribute('content', '#0D0D0F');
 }
 function capaHtml(url, altura) {
-  return url ? '<div class="capa com-img"' + (altura ? ' style="height:' + altura + 'px"' : '') + '><img src="' + esc(url) + '" alt=""></div>' : '<div class="capa"' + (altura ? ' style="height:' + altura + 'px"' : '') + '></div>';
+  return url ? '<div class="capa com-img"' + (altura ? ' style="height:' + altura + 'px"' : '') + '><img src="' + esc(url) + '" alt="" onerror="this.parentNode.classList.remove(\'com-img\');this.remove()"></div>' : '<div class="capa"' + (altura ? ' style="height:' + altura + 'px"' : '') + '></div>';
 }
 function logoHtml(url, nome, estilo) {
-  return '<div class="logo"' + (estilo ? ' style="' + estilo + '"' : '') + '>' + (url ? '<img src="' + esc(url) + '" alt="Logo de ' + esc(nome) + '">' : esc(iniciais(nome))) + '</div>';
+  return '<div class="logo"' + (estilo ? ' style="' + estilo + '"' : '') + '>' + (url ? '<img src="' + esc(url) + '" alt="Logo de ' + esc(nome) + '" onerror="this.replaceWith(document.createTextNode(\'' + esc(iniciais(nome)) + '\'))">' : esc(iniciais(nome))) + '</div>';
 }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2800); }
 function setCor(cor) {
@@ -253,15 +253,17 @@ const qs = new URLSearchParams(location.search);
 const S = { slug: '', pag: null, cat: 'Todos', servico: null, profId: null, data: '', hora: '', agenda: null, horas: {}, passo: '' };
 
 if (partes[0] === 'painel' || qs.get('view') === 'painel') abrirPainel();
+else if (partes[0] === 'admin') abrirPainel('admin');
 else if (partes[0] === 'c' && partes[1]) telaToken(partes[1]);
 else if ((partes[0] && !/\.html$/.test(partes[0])) || qs.get('s')) iniciarSalao((partes[0] && !/\.html$/.test(partes[0]) ? partes[0] : qs.get('s')).toLowerCase());
 else landing();
 
 window.addEventListener('hashchange', () => { if (S.pag) rotear(); });
 
-function abrirPainel() {
-  document.body.innerHTML = '<iframe id="painel" title="Painel" src="' + CFG.API + '?view=painel"></iframe>';
-  document.title = 'Painel • ' + CFG.MARCA;
+function abrirPainel(qual) {
+  qual = qual === 'admin' ? 'admin' : 'painel';
+  document.body.innerHTML = '<iframe id="painel" title="Painel" src="' + CFG.API + '?view=' + qual + '"></iframe>';
+  document.title = (qual === 'admin' ? 'Administrador' : 'Painel') + ' • ' + CFG.MARCA;
 }
 
 // ===================== SALÃO =====================
