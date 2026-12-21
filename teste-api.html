@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste da API — TCR Agenda</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;background:#f6f5f8;color:#1d1b22}
+main{max-width:760px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}
+p{color:#6b6775;font-size:14px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #e7e4ec;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:none;background:#6C3BD1;color:#fff;font:inherit;font-weight:700;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer}
+button.sec{background:#fff;color:#1d1b22;border:1.5px solid #e7e4ec}
+button:disabled{opacity:.6}
+.passo{background:#fff;border-radius:14px;padding:14px 16px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.passo b{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.ok{color:#1e9e5a}.erro{color:#d64545}
+pre{background:#1d1b22;color:#e9e6ef;border-radius:10px;padding:12px;font-size:12px;overflow:auto;max-height:280px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste da API</h1>
+  <p>Confere se o site consegue conversar com o Apps Script. Nenhum agendamento é criado, a não ser que você clique em "Testar agendamento".</p>
+
+  <label for="url">URL do Apps Script (termina em /exec)</label>
+  <input id="url" value="https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec">
+  <label for="slug">Link do salão</label>
+  <input id="slug" value="studiobela">
+
+  <div class="linha">
+    <button id="testar">Testar leitura</button>
+    <button id="agendar" class="sec" disabled>Testar agendamento (cria e cancela)</button>
+  </div>
+  <div id="saida"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let ultimo = null;
+
+async function get(params) {
+  const url = $('#url').value.trim() + '?' + new URLSearchParams(params).toString();
+  const t0 = performance.now();
+  const r = await fetch(url);
+  const j = await r.json();
+  return { j, ms: Math.round(performance.now() - t0) };
+}
+async function post(body) {
+  const t0 = performance.now();
+  // text/plain evita a "pré-consulta" (CORS) que o Apps Script não aceita
+  const r = await fetch($('#url').value.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  return { j, ms: Math.round(performance.now() - t0) };
+}
+function mostrar(titulo, res, resumo) {
+  const div = document.createElement('div');
+  div.className = 'passo';
+  const ok = res.j && res.j.ok;
+  div.innerHTML = '<b><span>' + titulo + '</span><span class="' + (ok ? 'ok' : 'erro') + '">' + (ok ? '✓ ' : '✗ ') + res.ms + ' ms</span></b>' +
+    (resumo ? '<div style="font-size:13px;margin-top:6px">' + resumo + '</div>' : '') +
+    '<pre>' + JSON.stringify(res.j, null, 2).slice(0, 3000).replace(/</g, '&lt;') + '</pre>';
+  $('#saida').appendChild(div);
+  return ok;
+}
+
+$('#testar').onclick = async () => {
+  $('#saida').innerHTML = ''; $('#testar').disabled = true; $('#agendar').disabled = true; ultimo = null;
+  const s = $('#slug').value.trim();
+  try {
+    const pg = await get({ api: 'pagina', s });
+    if (!mostrar('1. Página do salão', pg, pg.j.ok ? pg.j.dados.titulo + ' • ' + pg.j.dados.servicos.length + ' serviços • ' + pg.j.dados.agora.texto : '')) return;
+    const serv = pg.j.dados.servicos[0];
+    const ag = await get({ api: 'agenda', s, servico: serv.chave, prof: '*' });
+    const ok2 = mostrar('2. Dias + horários de "' + serv.nome + '" (uma chamada só)', ag, ag.j.ok ? (ag.j.dados.data ? 'Primeiro dia livre: ' + ag.j.dados.data + ' • ' + ag.j.dados.horarios.map(h => h.hora).join(', ') : 'Nenhum dia livre') : '');
+    if (ok2 && ag.j.dados.horarios.length) { ultimo = { s, servico: serv.chave, data: ag.j.dados.data, hora: ag.j.dados.horarios[ag.j.dados.horarios.length - 1].hora }; $('#agendar').disabled = false; }
+    const nota = document.createElement('p'); nota.style.marginTop = '12px';
+    nota.textContent = 'Dica: clique em "Testar leitura" mais uma vez. A 1ª rodada inclui o "aquecimento" do Google e a 2ª mostra o tempo real do dia a dia.';
+    $('#saida').appendChild(nota);
+  } catch (e) {
+    mostrar('Falha de conexão', { j: { ok: false, erro: String(e) }, ms: 0 }, 'Confira a URL e se a implantação está como "Qualquer pessoa".');
+  } finally { $('#testar').disabled = false; }
+};
+
+$('#agendar').onclick = async () => {
+  if (!ultimo) return;
+  $('#agendar').disabled = true;
+  try {
+    const ag = await post({ api: 'agendar', s: ultimo.s, servico: ultimo.servico, prof: '*', data: ultimo.data, hora: ultimo.hora, nome: 'Teste API', whatsapp: '11900000099' });
+    if (!mostrar('4. Agendar ' + ultimo.data + ' ' + ultimo.hora, ag, ag.j.ok ? 'Token: ' + ag.j.dados.token : '')) return;
+    const ver = await get({ api: 'agendamento', token: ag.j.dados.token });
+    mostrar('5. Consultar agendamento', ver, ver.j.ok ? 'Status: ' + ver.j.dados.status : '');
+    const can = await post({ api: 'cancelar', token: ag.j.dados.token });
+    mostrar('6. Cancelar', can, can.j.ok ? 'Cancelado. O horário voltou a ficar livre.' : '');
+  } catch (e) {
+    mostrar('Falha de conexão', { j: { ok: false, erro: String(e) }, ms: 0 }, '');
+  }
+};
+</script>
+</body>
+</html>
