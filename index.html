@@ -88,6 +88,7 @@ section{padding:30px 20px 0}
 .profs{display:flex;flex-direction:column;gap:10px}
 .prof{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 16px;text-align:left;border:1.5px solid transparent}
 .prof .av{width:46px;height:46px;font-size:15px;margin:0}
+.av{overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover;display:block}
 .prof b{display:block}
 .prof span{font-size:12.5px;color:var(--sub)}
 .dias{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -156,7 +157,7 @@ body.tema-barbearia{--fundo:#0D0D0F;--card:#18181B;--tx:#F4F4F5;--sub:#A1A1AA;--
 .tema-barbearia .serv .p{color:#fff}
 .tema-barbearia .chip-st{background:rgba(74,222,128,.12);color:#86EFAC}
 .tema-barbearia .chip-st.fechado{background:#232327;color:#C4C4CC}
-.tema-barbearia .av{background:rgba(214,40,40,.16)}
+.tema-barbearia .av{background:var(--cor-s)}
 .tema-barbearia .btn,.tema-barbearia .cat,.tema-barbearia .acao span,.tema-barbearia .hora,.tema-barbearia .dia{border-radius:8px}
 .tema-barbearia .btn{text-transform:uppercase;letter-spacing:1px;font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:17px}
 .tema-barbearia .dia:disabled{color:#7C7C85}
@@ -208,6 +209,11 @@ function setTema(t) {
   _tema = t === 'barbearia' ? 'barbearia' : 'delicado';
   document.body.classList.toggle('tema-barbearia', _tema === 'barbearia');
   aplicarCores();
+}
+function avatar(p, tag) {
+  tag = tag || 'div';
+  const ini = esc(iniciais(p.nome));
+  return '<' + tag + ' class="av">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'' + ini + '\'))">' : ini) + '</' + tag + '>';
 }
 function capaHtml(url, altura) {
   return url ? '<div class="capa com-img"' + (altura ? ' style="height:' + altura + 'px"' : '') + '><img src="' + esc(url) + '" alt="" onerror="this.parentNode.classList.remove(\'com-img\');this.remove()"></div>' : '<div class="capa"' + (altura ? ' style="height:' + altura + 'px"' : '') + '></div>';
@@ -350,7 +356,7 @@ function telaHome() {
       '<div class="p">' + moeda(s.preco) + '<small>Agendar</small></div></button>').join('') : '<div class="vazio">Nenhum serviço disponível no momento.</div>') + '</div></section>' +
 
     (multi ? '<section><div class="sec-h"><h2 class="serif">Nossa equipe</h2></div><div class="equipe">' +
-      p.profissionais.map(x => '<div class="pessoa"><div class="av">' + esc(iniciais(x.nome)) + '</div><b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span></div>').join('') + '</div></section>' : '') +
+      p.profissionais.map(x => '<div class="pessoa">' + avatar(x) + '<b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span></div>').join('') + '</div></section>' : '') +
 
     '<section id="onde"><div class="sec-h"><h2 class="serif">Onde estamos</h2></div><div class="info">' +
       (e.endereco ? '<div style="font-weight:600">' + esc(e.endereco) + '</div><a class="link-cor" style="display:inline-block;margin-top:6px" href="' + maps + '" target="_blank" rel="noopener">Abrir no mapa</a>' : '') +
@@ -417,7 +423,7 @@ function passoProf() {
   const ps = profsDoServico(S.servico);
   app.innerHTML = cabecalhoFluxo('Com quem?') + '<div class="corpo">' + resumoServico() + '<div class="rotulo">Profissional</div><div class="profs">' +
     (S.pag.permitirQualquer ? '<button class="prof" data-p="*"><span class="av">✦</span><span><b>Qualquer profissional</b><span>Mostra todos os horários livres</span></span></button>' : '') +
-    ps.map(p => '<button class="prof" data-p="' + esc(p.id) + '"><span class="av">' + esc(iniciais(p.nome)) + '</span><span><b>' + esc(p.nome) + '</b><span>' + esc(p.especialidade || '') + '</span></span></button>').join('') + '</div></div>';
+    ps.map(p => '<button class="prof" data-p="' + esc(p.id) + '">' + avatar(p, 'span') + '<span><b>' + esc(p.nome) + '</b><span>' + esc(p.especialidade || '') + '</span></span></button>').join('') + '</div></div>';
   $('#voltar').onclick = () => { S.passo = 'servico'; telaFluxo(); };
   $('#trocarServ').onclick = () => { S.passo = 'servico'; telaFluxo(); };
   app.querySelectorAll('.prof').forEach(b => b.onclick = () => { S.profId = b.dataset.p; S.data = ''; S.hora = ''; S.agenda = null; S.horas = {}; S.passo = 'horario'; telaFluxo(); carregarAgenda(); });
