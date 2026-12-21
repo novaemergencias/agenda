@@ -125,19 +125,78 @@ label.c{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
 @media (prefers-reduced-motion:reduce){.esq,.spin{animation:none}}
 /* painel e landing */
 #painel{position:fixed;inset:0;width:100%;height:100%;border:0}
-.land{max-width:1040px;margin:0 auto;padding:0 20px 40px}
-.land nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.land .marca{font-weight:800;font-size:19px;display:flex;align-items:center;gap:8px}
-.land .marca i{width:30px;height:30px;border-radius:9px;background:#6C3BD1;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
-.land h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:30px 0 16px}
-.land h1 em{font-style:normal;color:#6C3BD1}
-.land p.l{font-size:17px;color:var(--sub);max-width:620px}
-.land .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:34px}
-.land .c3{background:var(--card);border-radius:18px;padding:22px}
-.land .c3 h3{font-size:16px;margin-bottom:6px}
-.land .c3 p{color:var(--sub);font-size:14px}
-.land .bt{display:inline-block;background:#6C3BD1;color:#fff;font-weight:700;padding:14px 22px;border-radius:14px;margin:24px 10px 0 0}
-.land .bt.s{background:var(--card);color:var(--tx);border:1.5px solid var(--linha)}
+.land{background:#0B0B0D;color:#F4F4F5;min-height:100vh;font-size:16px;overflow-x:hidden}
+body.pg-land{background:#0B0B0D}
+.land .w{max-width:1100px;margin:0 auto;padding:0 22px}
+.land a{color:inherit}
+.land nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.land .marca{font-family:'Oswald',sans-serif;font-weight:600;font-size:24px;letter-spacing:1px;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.land .marca i{width:34px;height:34px;border-radius:10px;background:#D4A24C;color:#141414;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:18px}
+.land .marca b{color:#D4A24C;font-weight:600}
+.land .ent{font-weight:700;font-size:14px;border:1.5px solid #2C2C31;border-radius:12px;padding:9px 14px}
+.land .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px;position:relative}
+.land .hero:before{content:'';position:absolute;inset:-60px -200px;background:radial-gradient(600px 420px at 70% 45%,rgba(212,162,76,.17),transparent 70%);z-index:0;pointer-events:none}
+.land .hero>*{position:relative;z-index:1}
+.land .sel{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#D4A24C;background:rgba(212,162,76,.12);border:1px solid rgba(212,162,76,.35);border-radius:999px;padding:7px 14px}
+.land h1,.land h2{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.5px;line-height:1.04}
+.land h1{font-size:60px;margin:18px 0 18px}
+.land h1 em,.land h2 em{font-style:normal;color:#D4A24C}
+.land h2{font-size:40px;margin-bottom:12px}
+.land .l{font-size:18px;color:#B4B4BC;max-width:560px;line-height:1.55}
+.land .bts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.land .bt{display:inline-flex;align-items:center;gap:8px;background:#D4A24C;color:#141414;font-weight:800;padding:15px 24px;border-radius:14px;font-size:16px}
+.land .bt.s{background:transparent;color:#F4F4F5;border:1.5px solid #3A3A40}
+.land .bt.z{background:#25D366;color:#0B1F12}
+.land .mini-ok{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#A1A1AA}
+.land .mini-ok span:before{content:'✓ ';color:#D4A24C;font-weight:800}
+.land .cel{justify-self:center;width:310px;height:652px;border-radius:46px;background:#1B1B1F;padding:10px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px #2C2C31;position:relative}
+.land .cel .tl{width:100%;height:100%;border-radius:37px;overflow:hidden;position:relative;background:#0D0D0F}
+.land .cel iframe{width:390px;height:812px;border:0;transform:scale(.744);transform-origin:0 0;position:absolute;left:0;top:0}
+.land .cel .bdg{position:absolute;right:-26px;top:90px;background:#D4A24C;color:#141414;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.land .cel .bdg2{position:absolute;left:-40px;bottom:120px;background:#18181B;border:1px solid #2C2C31;font-weight:700;font-size:13px;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.land .cel .bdg2 b{color:#25D366}
+.land .sec{padding:64px 0;border-top:1px solid #1E1E22}
+.land .sec .l{margin-bottom:6px}
+.land .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.land .chips span{background:#16161A;border:1px solid #2A2A30;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px}
+.land .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:30px}
+.land .c3{background:#16161A;border:1px solid #26262B;border-radius:20px;padding:24px}
+.land .c3 .ic{font-size:26px;width:50px;height:50px;border-radius:14px;background:rgba(212,162,76,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.land .c3 h3{font-size:17px;margin-bottom:6px}
+.land .c3 p{color:#A1A1AA;font-size:14.5px;line-height:1.5}
+.land .wa{background:#0B141A;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:440px}
+.land .wa .bl{background:#202C33;border-radius:0 16px 16px 16px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.land .wa .bl em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#141414;background:#D4A24C;border-radius:6px;padding:2px 8px;margin-bottom:6px;text-transform:uppercase}
+.land .dois{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.land ul.lst{list-style:none;margin-top:20px;display:grid;gap:12px}
+.land ul.lst li{display:flex;gap:12px;font-size:16px;color:#D4D4D8}
+.land ul.lst li:before{content:'✓';color:#141414;background:#D4A24C;font-weight:800;font-size:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.land .cores{display:flex;gap:10px;margin-top:18px}
+.land .cores i{width:34px;height:34px;border-radius:50%;border:3px solid #0B0B0D;box-shadow:0 0 0 1.5px #3A3A40}
+.land .planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
+.land .pl{background:#16161A;border:1px solid #26262B;border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.land .pl.dest{border:2px solid #D4A24C;background:linear-gradient(180deg,rgba(212,162,76,.10),#16161A 40%)}
+.land .pl .tg{font-size:12px;font-weight:800;color:#D4A24C;text-transform:uppercase;letter-spacing:1px}
+.land .pl h3{font-family:'Oswald',sans-serif;font-size:26px;text-transform:uppercase;margin:6px 0 4px;font-weight:600}
+.land .pl .pr{font-family:'Oswald',sans-serif;font-size:44px;color:#D4A24C;margin:10px 0 2px}
+.land .pl .pr small{font-family:'Plus Jakarta Sans';font-size:14px;color:#A1A1AA}
+.land .pl .ds{color:#A1A1AA;font-size:14px}
+.land .pl ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px;flex:1;align-content:start}
+.land .pl li{font-size:14.5px;color:#D4D4D8;padding-left:24px;position:relative}
+.land .pl li:before{content:'✓';position:absolute;left:0;color:#D4A24C;font-weight:800}
+.land .pl li.n{color:#71717A}.land .pl li.n:before{content:'—';color:#52525B}
+.land .pl .bt{justify-content:center}
+.land .faq{display:grid;gap:10px;margin-top:26px;max-width:800px}
+.land details{background:#16161A;border:1px solid #26262B;border-radius:16px;padding:18px 20px}
+.land summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.land summary:after{content:'+';color:#D4A24C;font-size:20px;line-height:1}
+.land details[open] summary:after{content:'–'}
+.land details p{color:#A1A1AA;margin-top:10px;font-size:15px;line-height:1.55}
+.land .fim{text-align:center;padding:70px 0}
+.land .fim .bts{justify-content:center}
+.land footer{border-top:1px solid #1E1E22;padding:26px 0 40px;color:#71717A;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.land .hero,.land .dois{grid-template-columns:1fr}.land h1{font-size:44px}.land h2{font-size:32px}.land .hero{padding-top:20px}.land .cel .bdg{right:-10px}.land .cel .bdg2{left:-14px}.land .dois .wa{order:2}.land .g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.land .c3 p{overflow-wrap:anywhere}.land .c3{padding:16px}.land .c3 .ic{width:42px;height:42px;font-size:22px;margin-bottom:10px}.land .c3 h3{font-size:15px}.land .c3 p{font-size:13px}.land .marca{font-size:20px}}
+.land .ent{white-space:nowrap}
 /* imagens */
 .logo{overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -611,18 +670,89 @@ async function telaToken(token) {
 
 // ===================== PÁGINA DE VENDAS =====================
 function landing() {
-  document.title = CFG.MARCA + ' — Agenda online com avisos no WhatsApp';
-  setCor('#6C3BD1');
+  document.title = CFG.MARCA + ' — Agenda online 24h para barbearias, salões e autônomos';
+  setCor('#D4A24C');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', '#0B0B0D');
+  document.body.classList.add('pg-land');
   app.className = '';
-  const zap = 'https://wa.me/' + CFG.WHATSAPP_CONTATO + '?text=' + encodeURIComponent('Olá! Quero conhecer o ' + CFG.MARCA + ' para o meu negócio.');
-  app.innerHTML = '<div class="land"><nav><div class="marca"><i>✓</i>' + esc(CFG.MARCA) + '</div><a href="/painel" style="font-weight:700;font-size:14px">Entrar no painel</a></nav>' +
-    '<h1>Sua agenda online, com <em>avisos no WhatsApp</em> que chegam de verdade.</h1>' +
-    '<p class="l">Para salões, barbearias, manicures, esteticistas e designers. Seu cliente agenda sozinho pelo celular, recebe confirmação e lembrete, e você para de perder tempo com faltas.</p>' +
-    '<a class="bt" href="' + zap + '" target="_blank" rel="noopener">Quero para o meu negócio</a><a class="bt s" href="/barbearia">Ver demonstração</a>' +
-    '<div class="g3"><div class="c3"><h3>Página do seu salão</h3><p>Serviços, equipe, horários e localização num link só, para Instagram e Google.</p></div>' +
-    '<div class="c3"><h3>Agendamento 24h</h3><p>O cliente escolhe serviço, profissional, dia e horário livre. Sem troca de mensagens.</p></div>' +
-    '<div class="c3"><h3>Suporte de verdade</h3><p>Atendimento próximo, de quem entende o seu dia a dia.</p></div></div>' +
-    '<div class="c3" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><div style="color:var(--sub);font-size:14px">Plano por profissional</div><div style="font-size:30px;font-weight:800">' + esc(CFG.PRECO) + ' <small style="font-size:14px;font-weight:500;color:var(--sub)">/mês</small></div></div><a class="bt" style="margin:0" href="' + zap + '" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>';
+  const zap = t => 'https://wa.me/' + CFG.WHATSAPP_CONTATO + '?text=' + encodeURIComponent(t || ('Olá! Quero conhecer o ' + CFG.MARCA + ' para o meu negócio.'));
+  const z = (txt, cls, msg) => '<a class="bt ' + (cls || '') + '" href="' + zap(msg) + '" target="_blank" rel="noopener">' + txt + '</a>';
+  const card = (ic, t, p) => '<div class="c3"><div class="ic">' + ic + '</div><h3>' + t + '</h3><p>' + p + '</p></div>';
+  app.innerHTML = '<div class="land"><div class="w">' +
+    '<nav><div class="marca"><i>✓</i>TCR <b>Agenda</b></div><a class="ent" href="/painel">Entrar no painel</a></nav>' +
+
+    '<section class="hero"><div>' +
+      '<span class="sel">✂️ Barbearias • Salões • Autônomos</span>' +
+      '<h1>Sua agenda online,<br><em>aberta 24h por dia</em></h1>' +
+      '<p class="l">Seu cliente escolhe o serviço, o profissional e o horário pelo celular, a qualquer hora. Você ganha um site com a sua cara e um painel completo para controlar tudo.</p>' +
+      '<div class="bts">' + z('💬 Quero para o meu negócio', 'z') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div>' +
+      '<div class="mini-ok"><span>Sem instalar aplicativo</span><span>Pronto em 1 dia</span><span>Suporte próximo</span></div>' +
+    '</div><div class="cel"><div class="tl"><iframe src="/barbearia" title="Demonstração" loading="lazy"></iframe></div>' +
+      '<div class="bdg">🕐 24h • 7 dias</div><div class="bdg2"><b>✓</b> Confirmado no WhatsApp</div></div></section>' +
+
+    '<section class="sec"><h2>Feito para <em>quem atende com hora marcada</em></h2>' +
+      '<div class="chips"><span>💈 Barbearias</span><span>💇‍♀️ Cabeleireiras</span><span>💅 Manicures</span><span>✨ Nail designers</span><span>🧖‍♀️ Esteticistas</span><span>👁️ Designers de sobrancelha</span><span>🧑‍💼 Autônomos</span></div></section>' +
+
+    '<section class="sec dois"><div><h2>Para o seu cliente:<br><em>comodidade</em></h2>' +
+      '<p class="l">Nada de ligar, esperar resposta ou mandar mensagem fora de hora.</p>' +
+      '<ul class="lst"><li>Agenda 24h por dia, 7 dias por semana</li><li>Escolhe serviço, profissional, dia e horário livre em poucos toques</li>' +
+      '<li>Confirmação e lembretes no WhatsApp*</li><li>Consulta e cancela os próprios agendamentos pelo link</li><li>Adiciona o horário à agenda do celular</li></ul>' +
+      '<p class="ds" style="color:#71717A;font-size:13px;margin-top:14px">* Avisos no WhatsApp disponíveis nos planos com integração.</p></div>' +
+      '<div class="wa"><div class="bl"><em>Confirmação</em><br>✅ Olá, Mariana! Seu horário está <b>confirmado</b>: Corte + barba com Diego, terça 22/12 às 10:00.</div>' +
+      '<div class="bl"><em>Lembrete 24h antes</em><br>⏰ Amanhã às 10:00 você tem horário na Barbearia Navalha.</div>' +
+      '<div class="bl"><em>Lembrete 2h antes</em><br>💈 Faltam 2 horas! Precisa remarcar? É só tocar no link.</div></div></section>' +
+
+    '<section class="sec"><h2>Uma agenda <em>com a sua cara</em></h2>' +
+      '<p class="l">Você monta o visual: sua logo, sua foto de capa, suas cores e o seu link para colocar na bio do Instagram e no WhatsApp.</p>' +
+      '<div class="cores"><i style="background:#D4A24C"></i><i style="background:#D62828"></i><i style="background:#1E88E5"></i><i style="background:#B5545F"></i><i style="background:#4E6B4A"></i><i style="background:#6C3BD1"></i></div>' +
+      '<div class="g3">' + card('🖼️', 'Logo e capa', 'Envie as imagens direto do celular. O sistema ajusta o tamanho sozinho.') +
+      card('🎨', 'Cores e temas', 'Tema escuro para barbearias ou claro e delicado para salões e estética.') +
+      card('🔗', 'Link próprio', 'agenda.tcrcontrol.com.br/<b>seunegocio</b>, e um link para cada profissional, se quiser.') + '</div></section>' +
+
+    '<section class="sec"><h2>Painel completo <em>na sua mão</em></h2>' +
+      '<p class="l">Tudo o que você precisa para organizar o dia, sem depender de ninguém.</p>' +
+      '<div class="g3">' + card('📅', 'Agenda do dia', 'Hoje, semana ou mês, com filtro por profissional e resumo de valores.') +
+      card('💲', 'Serviços e preços', 'Altere preço, duração e intervalo quando quiser. O site atualiza na hora.') +
+      card('💈', 'Profissionais e horários', 'Horário de funcionamento padrão e horários próprios de cada profissional.') +
+      card('⛔', 'Folgas e feriados', 'Bloqueie um dia, um período ou um dia da semana em poucos toques.') +
+      card('🔁', 'Agendamento recorrente', 'Toda semana, a cada 15 dias ou mensal, com alerta de conflito de horário.') +
+      card('👥', 'Clientes e histórico', 'Cadastro, aniversário, observações, total gasto, faltas e cancelamentos.') +
+      card('✅', 'Confirmação', 'Automática ou manual, com prazo para o cliente cancelar.') +
+      card('🔐', 'Perfis de acesso', 'Administrador, supervisor e profissional, cada um com seu código.') +
+      card('💬', 'Mensagens do seu jeito', 'Personalize os textos enviados ao cliente, com prévia antes de salvar.') + '</div></section>' +
+
+    '<section class="sec dois"><div><h2>Cada profissional <em>com a sua agenda</em></h2>' +
+      '<p class="l">Cada profissional entra pelo celular com o próprio código e vê os atendimentos do dia. O dono continua vendo tudo.</p></div>' +
+      '<div class="c3"><h3 style="color:#A1A1AA;font-size:12px;letter-spacing:1.5px;text-transform:uppercase">Diego • hoje</h3>' +
+      [['09:00', 'Rafael Lima', 'Corte'], ['10:00', 'Mariana Costa', 'Corte + barba'], ['11:30', 'Bruno Alves', 'Barba completa'], ['14:00', 'Lucas Prado', 'Pigmentação • toda semana']]
+        .map(x => '<div style="display:flex;gap:14px;padding:11px 0;border-top:1px solid #26262B"><b style="color:#D4A24C;width:48px">' + x[0] + '</b><div>' + x[1] + '<div style="font-size:13px;color:#71717A">' + x[2] + '</div></div></div>').join('') + '</div></section>' +
+
+    '<section class="sec" id="planos"><h2>Planos <em>simples</em></h2><p class="l">Sem taxa de adesão escondida. Fale com a gente e monte o plano ideal.</p>' +
+      '<div class="planos">' +
+      '<div class="pl dest"><div class="tg">Para quem atende sozinho</div><h3>Agenda Freelancer</h3><div class="pr">' + esc(CFG.PRECO) + ' <small>/mês</small></div><div class="ds">1 profissional • link de agendamento</div>' +
+        '<ul><li>Site com a sua cara (logo, capa e cores)</li><li>Agendamento online 24h</li><li>Painel completo: agenda, serviços, preços, folgas</li><li>Clientes e histórico</li><li>Agendamento recorrente</li><li class="n">Sem integração com WhatsApp</li></ul>' +
+        z('Quero o Freelancer', '', 'Olá! Quero contratar a Agenda Freelancer do ' + CFG.MARCA + '.') + '</div>' +
+      '<div class="pl"><div class="tg">Para equipes</div><h3>Agenda Estabelecimento</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Valor por profissional</div>' +
+        '<ul><li>Tudo do Freelancer</li><li>Vários profissionais, cada um com sua agenda</li><li>Perfis de acesso: adm, supervisor e profissional</li><li>Link próprio por profissional</li><li>Avisos no WhatsApp: confirmação e lembretes (opcional)</li></ul>' +
+        z('Falar com a gente', 's', 'Olá! Quero saber o valor da Agenda por Estabelecimento do ' + CFG.MARCA + '.') + '</div>' +
+      '<div class="pl"><div class="tg">Módulos extras</div><h3>Loja e Financeiro</h3><div class="pr" style="font-size:30px;margin-top:16px">Em breve</div><div class="ds">Adicione quando precisar</div>' +
+        '<ul><li>Loja: venda produtos pelo seu link</li><li>Módulo financeiro: entradas, saídas e comissões</li></ul>' +
+        z('Quero ser avisado', 's', 'Olá! Quero saber dos módulos Loja e Financeiro do ' + CFG.MARCA + '.') + '</div>' +
+      '</div></section>' +
+
+    '<section class="sec"><h2>Dúvidas <em>frequentes</em></h2><div class="faq">' +
+      [['Meu cliente precisa baixar aplicativo?', 'Não. Ele abre o seu link pelo celular ou computador e agenda direto, sem cadastro complicado.'],
+       ['Consigo mudar preços e horários sozinho?', 'Sim. Pelo painel você altera serviços, preços, horários, folgas e feriados quando quiser, e o site atualiza na hora.'],
+       ['Posso usar o link no Instagram e no WhatsApp?', 'Pode e deve. Coloque o link na bio do Instagram, no status e na mensagem automática do WhatsApp Business.'],
+       ['Como funcionam os avisos no WhatsApp?', 'Nos planos com integração, o cliente recebe a confirmação do agendamento e lembretes antes do horário, pelo WhatsApp oficial. Isso ajuda a reduzir faltas.'],
+       ['Quanto tempo leva para começar?', 'Normalmente no mesmo dia: cadastramos seus serviços e profissionais, e você já pode divulgar o link.']]
+        .map(x => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</div></section>' +
+
+    '<section class="fim"><h2>Comece hoje com <em>a sua agenda online</em></h2><p class="l" style="margin:0 auto">Atendimento próximo, de quem entende o dia a dia de quem trabalha com hora marcada.</p>' +
+      '<div class="bts">' + z('💬 Falar no WhatsApp', 'z') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div></section>' +
+
+    '<footer><span>© ' + new Date().getFullYear() + ' TCR Agenda • TCR Control</span><span>WhatsApp (11) 91793-7276</span></footer>' +
+    '</div></div>';
 }
 </script>
 </body>
