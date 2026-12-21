@@ -122,6 +122,36 @@ label.c{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
 @keyframes gira{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:calc(100px + var(--seg));transform:translateX(-50%);background:var(--tx);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+/* unidades */
+.unids{margin-top:18px}
+.unids small{display:block;font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.unids-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.unid-b{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1.5px solid var(--linha);border-radius:16px;padding:12px 14px;text-align:left}
+.unid-b b{font-size:15px;display:flex;align-items:center;gap:6px}
+.unid-b span{font-size:12px;color:var(--sub);line-height:1.35}
+.unid-b.on{border-color:var(--cor);background:var(--cor-s)}
+.unid-b.on b{color:var(--cor-tx)}
+.unid-b.on b:after{content:'✓';margin-left:auto;font-size:13px}
+/* loja */
+.loja-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(42,31,36,.06)}
+.prod .f{aspect-ratio:1/1;background:var(--cor-s) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:34px}
+.prod .c{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .t{font-weight:700;font-size:14px;line-height:1.25}
+.prod .d{font-size:12px;color:var(--sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prod .pr{font-weight:800;font-size:15px;color:var(--cor-tx);margin-top:auto;padding-top:4px}
+.qtd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+.qtd button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--linha);font-size:18px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center}
+.qtd button.mais{background:var(--cor);border-color:var(--cor);color:var(--cor-on)}
+.qtd b{font-size:15px;min-width:20px;text-align:center}
+.qtd .add{flex:1;height:36px;border-radius:10px;background:var(--cor);color:var(--cor-on);font-weight:700;font-size:13px;width:auto}
+.carr{display:none;align-items:center;gap:10px;max-width:480px;margin:0 auto 10px}
+.carr.on{display:flex}
+.wrap:has(.carr.on){padding-bottom:calc(160px + var(--seg))}
+.carr .i{flex:1;font-size:13px;line-height:1.3}.carr .i b{display:block;font-size:15px}
+.carr .env{background:#25D366;color:#0B1F12;font-weight:800;border-radius:12px;padding:11px 14px;font-size:14px;white-space:nowrap}
+.carr .lp{font-size:12px;color:var(--sub);text-decoration:underline;padding:4px}
+.tema-barbearia .unid-b{border-radius:10px}.tema-barbearia .prod{border:1px solid var(--linha);box-shadow:none;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.esq,.spin{animation:none}}
 /* painel e landing */
 #painel{position:fixed;inset:0;width:100%;height:100%;border:0}
@@ -186,6 +216,10 @@ body.pg-land{background:#0B0B0D}
 .land .pl li:before{content:'✓';position:absolute;left:0;color:#D4A24C;font-weight:800}
 .land .pl li.n{color:#71717A}.land .pl li.n:before{content:'—';color:#52525B}
 .land .pl .bt{justify-content:center}
+.land .gratis{display:inline-flex;align-items:center;gap:8px;background:#D4A24C;color:#141414;font-weight:900;font-size:14px;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:9px 16px}
+.land .gratis-box{margin-top:26px;border:2px solid #D4A24C;border-radius:20px;padding:18px 20px;background:rgba(212,162,76,.08);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.land .gratis-box p{flex:1;min-width:220px;color:#D4D4D8;font-size:15.5px;line-height:1.5;margin:0}
+.land .pl .tst{font-size:12.5px;font-weight:800;color:#25D366;margin-top:8px}
 .land .faq{display:grid;gap:10px;margin-top:26px;max-width:800px}
 .land details{background:#16161A;border:1px solid #26262B;border-radius:16px;padding:18px 20px}
 .land summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
@@ -240,7 +274,7 @@ body.tema-barbearia{--fundo:#0D0D0F;--card:#18181B;--tx:#F4F4F5;--sub:#A1A1AA;--
 const CFG = {
   API: 'https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec',
   MARCA: 'TCR Agenda',
-  WHATSAPP_CONTATO: '5511917937276',   // seu número (página de vendas)
+  WHATSAPP_CONTATO: '5511998609804',   // seu número (página de vendas)
   PRECO: 'R$ 19,90'
 };
 // ========================================================
@@ -394,12 +428,17 @@ function telaHome() {
   const tokens = ls.get('tcr:meus:' + S.slug, []);
   const maps = e.endereco ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.endereco) : '';
   const zap = e.whatsapp ? 'https://wa.me/' + e.whatsapp + '?text=' + encodeURIComponent('Olá! Vim pela agenda online.') : '';
+  const unids = p.unidades || [];
+  const loja = p.loja || [];
+  const catsLoja = [...new Set(loja.map(x => x.categoria).filter(Boolean))];
   app.innerHTML =
     capaHtml(p.capa) +
     '<div class="cab">' + logoHtml(p.logo, p.titulo) +
     '<h1 class="serif">' + esc(p.titulo) + '</h1>' +
     '<p class="desc">' + esc(e.descricao || p.subtitulo || '') + '</p>' +
     (p.agora ? '<div class="chip-st' + (p.agora.aberto ? '' : ' fechado') + '"><i></i>' + esc(p.agora.texto) + '</div>' : '') +
+    (unids.length > 1 ? '<div class="unids"><small>Escolha a unidade</small><div class="unids-g">' + unids.map(u =>
+      '<a class="unid-b' + (u.atual ? ' on' : '') + '" href="/' + esc(u.slug) + '"><b>📍 ' + esc(u.nome) + '</b>' + (u.endereco ? '<span>' + esc(u.endereco) + '</span>' : '') + '</a>').join('') + '</div></div>' : '') +
     '<div class="acoes">' +
       '<a class="acao pri" href="#agendar"><span>' + ICO.cal + '</span>Agendar</a>' +
       (zap ? '<a class="acao zap" href="' + zap + '" target="_blank" rel="noopener"><span>' + ICO.zap + '</span>WhatsApp</a>' : '') +
@@ -414,6 +453,11 @@ function telaHome() {
       (multi ? ' · ' + esc(s.profissionais.map(id => primeiro[id]).join(', ')) : '') + '</div></div>' +
       '<div class="p">' + moeda(s.preco) + '<small>Agendar</small></div></button>').join('') : '<div class="vazio">Nenhum serviço disponível no momento.</div>') + '</div></section>' +
 
+    (loja.length ? '<section id="loja"><div class="sec-h"><h2 class="serif">Loja</h2><span style="font-size:12.5px;color:var(--sub)">Peça pelo WhatsApp</span></div>' +
+      '<div class="loja-g">' + loja.map(x => '<div class="prod" data-pd="' + esc(x.id) + '"><div class="f"' + (x.foto ? ' style="background-image:url(\'' + esc(x.foto) + '\')"' : '') + '>' + (x.foto ? '' : '🛍️') + '</div>' +
+        '<div class="c"><div class="t">' + esc(x.nome) + '</div>' + (x.descricao ? '<div class="d">' + esc(x.descricao) + '</div>' : '') +
+        '<div class="pr">' + moeda(x.preco) + '</div><div class="qtd"></div></div></div>').join('') + '</div></section>' : '') +
+
     (multi ? '<section><div class="sec-h"><h2 class="serif">Nossa equipe</h2></div><div class="equipe">' +
       p.profissionais.map(x => '<div class="pessoa">' + avatar(x) + '<b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span></div>').join('') + '</div></section>' : '') +
 
@@ -425,10 +469,48 @@ function telaHome() {
     '<section><a class="meus-card" href="#meus"><span class="ic">' + ICO.user + '</span><span style="flex:1"><b style="display:block">Meus agendamentos</b><span style="font-size:12.5px;color:var(--sub)">' +
       (tokens.length ? 'Ver ou cancelar seus horários' : 'Seus horários marcados neste celular aparecem aqui') + '</span></span><span aria-hidden="true" style="color:#A08F96;font-size:22px">›</span></a></section>' +
     '<p class="rodape">Agenda online por <b>' + esc(CFG.MARCA) + '</b></p>' +
-    '<div class="barra"><div class="barra-in"><a class="btn" href="#agendar">Agendar horário</a></div></div>';
+    '<div class="barra">' + (loja.length ? '<div class="carr" id="carr"><div class="i" id="carrTxt"></div><button class="lp" id="carrLimpar">Limpar</button><button class="env" id="carrEnv">Enviar pedido</button></div>' : '') +
+    '<div class="barra-in"><a class="btn" href="#agendar">Agendar horário</a></div></div>';
 
   app.querySelectorAll('.cat').forEach(b => b.onclick = () => { S.cat = b.dataset.cat; telaHome(); });
+  if (loja.length) ligarLoja();
   app.querySelectorAll('.serv').forEach(b => b.onclick = () => escolherServico(b.dataset.sv, true));
+}
+
+// ===================== LOJA (pedido pelo WhatsApp) =====================
+function carrinho() { const c = ls.get('tcr:cart:' + S.slug, {}); const ids = (S.pag.loja || []).map(x => x.id); Object.keys(c).forEach(k => { if (ids.indexOf(k) < 0 || !(c[k] > 0)) delete c[k]; }); return c; }
+function salvarCarrinho(c) { ls.set('tcr:cart:' + S.slug, c); }
+function ligarLoja() {
+  const desenhar = () => {
+    const c = carrinho();
+    app.querySelectorAll('.prod[data-pd]').forEach(el => {
+      const id = el.dataset.pd, n = c[id] || 0, q = el.querySelector('.qtd');
+      q.innerHTML = n ? '<button data-m="-1" aria-label="Diminuir">−</button><b>' + n + '</b><button class="mais" data-m="1" aria-label="Aumentar">+</button>'
+        : '<button class="add" data-m="1">Adicionar</button>';
+      q.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const cc = carrinho(); cc[id] = Math.max(0, Math.min(99, (cc[id] || 0) + Number(b.dataset.m)));
+        if (!cc[id]) delete cc[id];
+        salvarCarrinho(cc); desenhar();
+      });
+    });
+    const itens = (S.pag.loja || []).filter(x => c[x.id]);
+    const qtd = itens.reduce((s, x) => s + c[x.id], 0), total = itens.reduce((s, x) => s + c[x.id] * x.preco, 0);
+    const bar = $('#carr');
+    if (bar) { bar.classList.toggle('on', qtd > 0); $('#carrTxt').innerHTML = '🛍️ ' + qtd + (qtd === 1 ? ' item' : ' itens') + '<b>' + moeda(total) + '</b>'; }
+  };
+  desenhar();
+  $('#carrLimpar').onclick = () => { salvarCarrinho({}); desenhar(); };
+  $('#carrEnv').onclick = () => {
+    const e = S.pag.estabelecimento, c = carrinho();
+    const itens = (S.pag.loja || []).filter(x => c[x.id]);
+    if (!itens.length) return;
+    if (!e.whatsapp) { toast('Este estabelecimento ainda não informou o WhatsApp.'); return; }
+    const total = itens.reduce((s, x) => s + c[x.id] * x.preco, 0);
+    const txt = 'Olá! Quero fazer um pedido pela loja do *' + S.pag.titulo + '*:\n\n' +
+      itens.map(x => '• ' + c[x.id] + 'x ' + x.nome + ' — ' + moeda(c[x.id] * x.preco)).join('\n') +
+      '\n\n*Total: ' + moeda(total) + '*\n\nComo combinamos a retirada ou a entrega?';
+    window.open('https://wa.me/' + e.whatsapp + '?text=' + encodeURIComponent(txt), '_blank');
+  };
 }
 
 // ===================== FLUXO DE AGENDAMENTO =====================
@@ -685,8 +767,8 @@ function landing() {
       '<span class="sel">✂️ Barbearias • Salões • Autônomos</span>' +
       '<h1>Sua agenda online,<br><em>aberta 24h por dia</em></h1>' +
       '<p class="l">Seu cliente escolhe o serviço, o profissional e o horário pelo celular, a qualquer hora. Você ganha um site com a sua cara e um painel completo para controlar tudo.</p>' +
-      '<div class="bts">' + z('💬 Quero para o meu negócio', 'z') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div>' +
-      '<div class="mini-ok"><span>Sem instalar aplicativo</span><span>Pronto em 1 dia</span><span>Suporte próximo</span></div>' +
+      '<div class="bts">' + z('🎁 Testar grátis por 7 dias', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div>' +
+      '<div class="mini-ok"><span>7 dias grátis</span><span>Sem instalar aplicativo</span><span>Pronto em 1 dia</span><span>Suporte próximo</span></div>' +
     '</div><div class="cel"><div class="tl"><iframe src="/barbearia" title="Demonstração" loading="lazy"></iframe></div>' +
       '<div class="bdg">🕐 24h • 7 dias</div><div class="bdg2"><b>✓</b> Confirmado no WhatsApp</div></div></section>' +
 
@@ -719,7 +801,10 @@ function landing() {
       card('👥', 'Clientes e histórico', 'Cadastro, aniversário, observações, total gasto, faltas e cancelamentos.') +
       card('✅', 'Confirmação', 'Automática ou manual, com prazo para o cliente cancelar.') +
       card('🔐', 'Perfis de acesso', 'Administrador, supervisor e profissional, cada um com seu código.') +
-      card('💬', 'Mensagens do seu jeito', 'Personalize os textos enviados ao cliente, com prévia antes de salvar.') + '</div></section>' +
+      card('💬', 'Mensagens do seu jeito', 'Personalize os textos enviados ao cliente, com prévia antes de salvar.') +
+      card('💰', 'Comissões', 'Defina o % de cada serviço e veja quanto cada profissional tem a receber no período.') +
+      card('🏬', 'Várias unidades', 'Tem mais de um endereço? O cliente escolhe a unidade e você vê tudo num só painel.') +
+      card('🛍️', 'Loja online', 'Venda produtos pelo seu link. O pedido chega pronto no seu WhatsApp.') + '</div></section>' +
 
     '<section class="sec dois"><div><h2>Cada profissional <em>com a sua agenda</em></h2>' +
       '<p class="l">Cada profissional entra pelo celular com o próprio código e vê os atendimentos do dia. O dono continua vendo tudo.</p></div>' +
@@ -728,16 +813,18 @@ function landing() {
         .map(x => '<div style="display:flex;gap:14px;padding:11px 0;border-top:1px solid #26262B"><b style="color:#D4A24C;width:48px">' + x[0] + '</b><div>' + x[1] + '<div style="font-size:13px;color:#71717A">' + x[2] + '</div></div></div>').join('') + '</div></section>' +
 
     '<section class="sec" id="planos"><h2>Planos <em>simples</em></h2><p class="l">Sem taxa de adesão escondida. Fale com a gente e monte o plano ideal.</p>' +
+      '<div class="gratis-box"><span class="gratis">🎁 Teste grátis por 7 dias</span><p>Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia. Gostou? É só continuar.</p>' +
+      z('Quero testar', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>' +
       '<div class="planos">' +
-      '<div class="pl dest"><div class="tg">Para quem atende sozinho</div><h3>Agenda Freelancer</h3><div class="pr">' + esc(CFG.PRECO) + ' <small>/mês</small></div><div class="ds">1 profissional • link de agendamento</div>' +
+      '<div class="pl dest"><div class="tg">Para quem atende sozinho</div><h3>Agenda Freelancer</h3><div class="pr">' + esc(CFG.PRECO) + ' <small>/mês</small></div><div class="ds">1 profissional • link de agendamento</div><div class="tst">✓ 7 dias grátis para testar</div>' +
         '<ul><li>Site com a sua cara (logo, capa e cores)</li><li>Agendamento online 24h</li><li>Painel completo: agenda, serviços, preços, folgas</li><li>Clientes e histórico</li><li>Agendamento recorrente</li><li class="n">Sem integração com WhatsApp</li></ul>' +
-        z('Quero o Freelancer', '', 'Olá! Quero contratar a Agenda Freelancer do ' + CFG.MARCA + '.') + '</div>' +
-      '<div class="pl"><div class="tg">Para equipes</div><h3>Agenda Estabelecimento</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Valor por profissional</div>' +
-        '<ul><li>Tudo do Freelancer</li><li>Vários profissionais, cada um com sua agenda</li><li>Perfis de acesso: adm, supervisor e profissional</li><li>Link próprio por profissional</li><li>Avisos no WhatsApp: confirmação e lembretes (opcional)</li></ul>' +
-        z('Falar com a gente', 's', 'Olá! Quero saber o valor da Agenda por Estabelecimento do ' + CFG.MARCA + '.') + '</div>' +
-      '<div class="pl"><div class="tg">Módulos extras</div><h3>Loja e Financeiro</h3><div class="pr" style="font-size:30px;margin-top:16px">Em breve</div><div class="ds">Adicione quando precisar</div>' +
-        '<ul><li>Loja: venda produtos pelo seu link</li><li>Módulo financeiro: entradas, saídas e comissões</li></ul>' +
-        z('Quero ser avisado', 's', 'Olá! Quero saber dos módulos Loja e Financeiro do ' + CFG.MARCA + '.') + '</div>' +
+        z('Começar teste grátis', '', 'Olá! Quero testar a Agenda Freelancer do ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>' +
+      '<div class="pl"><div class="tg">Para equipes</div><h3>Agenda Estabelecimento</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Valor por profissional</div><div class="tst">✓ 7 dias grátis para testar</div>' +
+        '<ul><li>Tudo do Freelancer</li><li>Vários profissionais, cada um com sua agenda</li><li>Comissão por serviço e relatório por profissional</li><li>Perfis de acesso: adm, supervisor e profissional</li><li>Várias unidades com um só painel</li><li>Link próprio por profissional</li><li>Avisos no WhatsApp: confirmação e lembretes (opcional)</li></ul>' +
+        z('Testar grátis', 's', 'Olá! Quero testar a Agenda por Estabelecimento do ' + CFG.MARCA + ' grátis por 7 dias e saber o valor.') + '</div>' +
+      '<div class="pl"><div class="tg">Módulo extra</div><h3>Loja online</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Adicione a qualquer plano</div>' +
+        '<ul><li>Vitrine de produtos com foto, preço e descrição</li><li>Cliente monta o pedido no seu link</li><li>Pedido chega pronto no seu WhatsApp</li><li>Retirada ou entrega combinada direto com o cliente</li><li class="n">Módulo financeiro: em breve</li></ul>' +
+        z('Quero a loja', 's', 'Olá! Quero saber do módulo Loja do ' + CFG.MARCA + '.') + '</div>' +
       '</div></section>' +
 
     '<section class="sec"><h2>Dúvidas <em>frequentes</em></h2><div class="faq">' +
@@ -745,13 +832,14 @@ function landing() {
        ['Consigo mudar preços e horários sozinho?', 'Sim. Pelo painel você altera serviços, preços, horários, folgas e feriados quando quiser, e o site atualiza na hora.'],
        ['Posso usar o link no Instagram e no WhatsApp?', 'Pode e deve. Coloque o link na bio do Instagram, no status e na mensagem automática do WhatsApp Business.'],
        ['Como funcionam os avisos no WhatsApp?', 'Nos planos com integração, o cliente recebe a confirmação do agendamento e lembretes antes do horário, pelo WhatsApp oficial. Isso ajuda a reduzir faltas.'],
+       ['Como funciona o teste grátis?', 'Você usa a agenda completa por 7 dias, sem pagar nada. No fim do teste, se gostar, é só continuar com o plano escolhido. Se não gostar, não paga nada.'],
        ['Quanto tempo leva para começar?', 'Normalmente no mesmo dia: cadastramos seus serviços e profissionais, e você já pode divulgar o link.']]
         .map(x => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</div></section>' +
 
-    '<section class="fim"><h2>Comece hoje com <em>a sua agenda online</em></h2><p class="l" style="margin:0 auto">Atendimento próximo, de quem entende o dia a dia de quem trabalha com hora marcada.</p>' +
-      '<div class="bts">' + z('💬 Falar no WhatsApp', 'z') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div></section>' +
+    '<section class="fim"><span class="gratis">🎁 Teste grátis por 7 dias</span><h2 style="margin-top:18px">Comece hoje com <em>a sua agenda online</em></h2><p class="l" style="margin:0 auto">Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia.</p>' +
+      '<div class="bts">' + z('💬 Começar meu teste grátis', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div></section>' +
 
-    '<footer><span>© ' + new Date().getFullYear() + ' TCR Agenda • TCR Control</span><span>WhatsApp (11) 91793-7276</span></footer>' +
+    '<footer><span>© ' + new Date().getFullYear() + ' TCR Agenda • TCR Control</span><span>WhatsApp (11) 99860-9804</span></footer>' +
     '</div></div>';
 }
 </script>
