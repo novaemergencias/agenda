@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C2185B">
+<title>TCR Agenda</title>
+<meta name="description" content="Agenda online para salões, barbearias, manicures, esteticistas e designers, com avisos no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://script.google.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cor:#C2185B;--cor-s:rgba(194,24,91,.09);--cor-m:rgba(194,24,91,.16);--fundo:#FBF7F4;--card:#fff;--tx:#2A1F24;--sub:#6B5A61;--linha:#EADFE3;--ok:#1E9E5A;--erro:#C62828;--seg:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--fundo)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.oculto{display:none!important}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(96px + var(--seg))}
+/* capa */
+.capa{height:190px;background:var(--cor);position:relative;overflow:hidden}
+.capa:before,.capa:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.capa:before{width:260px;height:260px;right:-80px;top:-90px}
+.capa:after{width:160px;height:160px;left:-50px;bottom:-70px}
+.cab{padding:0 20px;margin-top:-46px;position:relative}
+.logo{width:88px;height:88px;border-radius:24px;background:var(--cor);border:4px solid var(--fundo);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:32px;font-weight:600}
+.cab h1{font-size:30px;line-height:1.15;margin:14px 0 4px;letter-spacing:-.4px}
+.cab .desc{color:var(--sub);font-size:14px}
+.chip-st{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:20px;background:#E3F4EA;color:#17663B}
+.chip-st i{width:7px;height:7px;border-radius:50%;background:#1E9E5A}
+.chip-st.fechado{background:#F3ECEF;color:var(--sub)}.chip-st.fechado i{background:#A3949A}
+.acoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.acao{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;min-height:44px}
+.acao span{width:52px;height:52px;border-radius:16px;background:#fff;border:1.5px solid var(--linha);display:flex;align-items:center;justify-content:center}
+.acao.pri span{background:var(--cor);border-color:var(--cor);color:#fff}
+.acao.zap span{color:#128C4A}
+section{padding:30px 20px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.sec-h h2{font-size:22px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -20px 12px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:1.5px solid var(--linha);background:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:20px;min-height:38px}
+.cat.on{background:var(--tx);border-color:var(--tx);color:#fff}
+.lista{display:flex;flex-direction:column;gap:10px}
+.serv{width:100%;text-align:left;background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 2px rgba(42,31,36,.06);border:1.5px solid transparent;transition:border-color .15s}
+.serv:active{border-color:var(--cor)}
+.serv .i{flex:1;min-width:0}
+.serv .t{font-weight:600;font-size:15px}
+.serv .s{font-size:12.5px;color:var(--sub);margin-top:3px}
+.serv .p{text-align:right;font-weight:700;white-space:nowrap}
+.serv .p small{display:block;font-size:12.5px;font-weight:700;color:var(--cor);margin-top:3px}
+.equipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pessoa{background:#fff;border-radius:18px;padding:16px;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;background:var(--cor-s);color:var(--cor);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin:0 auto}
+.pessoa b{display:block;margin-top:10px;font-size:14.5px}
+.pessoa span{font-size:12.5px;color:var(--sub)}
+.info{background:#fff;border-radius:18px;padding:16px}
+.horas-f{display:grid;grid-template-columns:1fr auto;row-gap:7px;font-size:14px;border-top:1px solid #F0E8EB;margin-top:14px;padding-top:12px}
+.horas-f span:nth-child(odd){color:var(--sub)}
+.horas-f .hoje{font-weight:700;color:var(--tx)!important}
+.link-cor{color:var(--cor);font-weight:700;font-size:13.5px}
+.meus-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:16px;width:100%;text-align:left}
+.meus-card .ic{width:42px;height:42px;border-radius:12px;background:var(--cor-s);color:var(--cor);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rodape{text-align:center;font-size:12px;color:var(--sub);margin:28px 0 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,247,244,.96);backdrop-filter:blur(8px);border-top:1px solid #EFE5E9;padding:12px 20px calc(14px + var(--seg))}
+.barra-in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.btn{display:block;width:100%;text-align:center;background:var(--cor);color:#fff;font-weight:700;font-size:16px;padding:16px;border-radius:16px;min-height:52px}
+.btn:disabled{opacity:.55}
+.btn.sec{background:var(--cor-s);color:var(--cor)}
+.btn.zap{background:#1FA855}
+.btn.perigo{background:var(--erro)}
+/* fluxo */
+.topo{position:sticky;top:0;z-index:10;background:var(--fundo);padding:14px 20px 10px;display:flex;align-items:center;gap:12px}
+.voltar{width:44px;height:44px;border-radius:14px;background:#fff;border:1.5px solid var(--linha);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.topo small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.topo h1{font-size:21px;line-height:1.2}
+.prog{display:flex;gap:6px;padding:0 20px 6px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--linha)}
+.prog i.on{background:var(--cor)}
+.corpo{padding:10px 20px 0}
+.rotulo{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px}
+.resumo{background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.resumo .t{font-weight:700}
+.resumo .s{font-size:12.5px;color:var(--sub)}
+.profs{display:flex;flex-direction:column;gap:10px}
+.prof{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 16px;text-align:left;border:1.5px solid transparent}
+.prof .av{width:46px;height:46px;font-size:15px;margin:0}
+.prof b{display:block}
+.prof span{font-size:12.5px;color:var(--sub)}
+.dias{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:0 0 58px;padding:9px 0;border-radius:16px;border:1.5px solid var(--linha);background:#fff;text-align:center;scroll-snap-align:start}
+.dia b{display:block;font-size:20px;line-height:1.25}
+.dia span{font-size:11px;font-weight:700;text-transform:uppercase}
+.dia em{display:block;font-style:normal;font-size:10.5px;color:var(--sub)}
+.dia.on{background:var(--cor);border-color:var(--cor);color:#fff}.dia.on em{color:rgba(255,255,255,.85)}
+.dia:disabled{color:#8A7C82;background:transparent;border-style:dashed}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hora{min-height:46px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;font-weight:600;font-size:14.5px}
+.hora.on{background:var(--cor);border-color:var(--cor);color:#fff}
+label.c{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+.inp{width:100%;border:1.5px solid var(--linha);border-radius:14px;padding:14px;font-size:16px;background:#fff;outline:none}
+.inp:focus{border-color:var(--cor)}
+.erro-box{background:#FDECEC;color:var(--erro);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.aviso-box{background:#FFF6E0;color:#6E5000;border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.vazio{text-align:center;color:var(--sub);padding:26px 0;font-size:14px}
+.centro{text-align:center}
+.selo{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:18px auto 14px;font-size:34px;font-weight:800}
+.selo.ok{background:#E3F4EA;color:var(--ok)}.selo.pend{background:#FFF3D6;color:#9A6B00}.selo.x{background:#FDECEC;color:var(--erro)}
+.ficha{background:#fff;border-radius:18px;padding:16px;margin-top:16px}
+.ficha .l{display:flex;gap:12px;padding:6px 0;font-size:14.5px}
+.ficha .l svg{flex-shrink:0;color:var(--cor);margin-top:2px}
+.st{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.st.confirmado{background:#E3F4EA;color:#17663B}.st.pendente{background:#FFF3D6;color:#7A5600}.st.cancelado{background:#EFEAEC;color:#6B5A61}.st.concluido{background:var(--cor-s);color:var(--cor)}.st.faltou{background:#FFF3D6;color:#7A5600}
+.esq{background:linear-gradient(90deg,#F1E9EC 25%,#F8F2F4 50%,#F1E9EC 75%);background-size:200% 100%;animation:esq 1.2s infinite;border-radius:12px}
+@keyframes esq{to{background-position:-200% 0}}
+.spin{width:28px;height:28px;border:3px solid var(--linha);border-top-color:var(--cor);border-radius:50%;animation:gira .8s linear infinite;margin:30px auto}
+@keyframes gira{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--seg));transform:translateX(-50%);background:var(--tx);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.esq,.spin{animation:none}}
+/* painel e landing */
+#painel{position:fixed;inset:0;width:100%;height:100%;border:0}
+.land{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+.land nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.land .marca{font-weight:800;font-size:19px;display:flex;align-items:center;gap:8px}
+.land .marca i{width:30px;height:30px;border-radius:9px;background:#6C3BD1;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+.land h1{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:30px 0 16px}
+.land h1 em{font-style:normal;color:#6C3BD1}
+.land p.l{font-size:17px;color:var(--sub);max-width:620px}
+.land .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:34px}
+.land .c3{background:#fff;border-radius:18px;padding:22px}
+.land .c3 h3{font-size:16px;margin-bottom:6px}
+.land .c3 p{color:var(--sub);font-size:14px}
+.land .bt{display:inline-block;background:#6C3BD1;color:#fff;font-weight:700;padding:14px 22px;border-radius:14px;margin:24px 10px 0 0}
+.land .bt.s{background:#fff;color:var(--tx);border:1.5px solid var(--linha)}
+</style>
+</head>
+<body>
+<div id="app" class="wrap" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===================== CONFIGURAÇÃO =====================
+const CFG = {
+  API: 'https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec',
+  MARCA: 'TCR Agenda',
+  WHATSAPP_CONTATO: '5511900000000',   // seu número (página de vendas)
+  PRECO: 'R$ 29,90'
+};
+// ========================================================
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const moeda = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(',00', '');
+const cap = t => { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+const iniciais = n => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '•';
+const dur = m => { m = Number(m); if (m < 60) return m + ' min'; const h = Math.floor(m / 60), r = m % 60; return h + 'h' + (r ? String(r).padStart(2, '0') : ''); };
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+const ICO = {
+  cal: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  zap: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+  insta: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  pin: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  user: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  back: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  star: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg>',
+  clock: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2800); }
+function setCor(cor) {
+  const h = String(cor || '#C2185B').replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  if (isNaN(n)) return;
+  const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  document.documentElement.style.setProperty('--cor', '#' + h);
+  document.documentElement.style.setProperty('--cor-s', 'rgba(' + r + ',' + g + ',' + b + ',.09)');
+  document.documentElement.style.setProperty('--cor-m', 'rgba(' + r + ',' + g + ',' + b + ',.16)');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', '#' + h);
+}
+
+// ===================== API =====================
+async function apiGet(params) {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(CFG.API + '?' + new URLSearchParams(params).toString(), { signal: ctl.signal });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || 'Erro ao consultar.');
+    return j.dados;
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'A conexão demorou demais. Tente de novo.' : (e.message === 'Failed to fetch' ? 'Sem conexão. Confira a internet e tente de novo.' : e.message)); }
+  finally { clearTimeout(tm); }
+}
+async function apiPost(body) {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const r = await fetch(CFG.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || 'Não foi possível concluir.');
+    return j.dados;
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'A conexão demorou demais. Confira em "Meus agendamentos" antes de tentar de novo.' : (e.message === 'Failed to fetch' ? 'Sem conexão. Confira a internet e tente de novo.' : e.message)); }
+  finally { clearTimeout(tm); }
+}
+
+// ===================== ROTAS =====================
+const partes = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+const qs = new URLSearchParams(location.search);
+const S = { slug: '', pag: null, cat: 'Todos', servico: null, profId: null, data: '', hora: '', agenda: null, horas: {}, passo: '' };
+
+if (partes[0] === 'painel' || qs.get('view') === 'painel') abrirPainel();
+else if (partes[0] === 'c' && partes[1]) telaToken(partes[1]);
+else if ((partes[0] && !/\.html$/.test(partes[0])) || qs.get('s')) iniciarSalao((partes[0] && !/\.html$/.test(partes[0]) ? partes[0] : qs.get('s')).toLowerCase());
+else landing();
+
+window.addEventListener('hashchange', () => { if (S.pag) rotear(); });
+
+function abrirPainel() {
+  document.body.innerHTML = '<iframe id="painel" title="Painel" src="' + CFG.API + '?view=painel"></iframe>';
+  document.title = 'Painel • ' + CFG.MARCA;
+}
+
+// ===================== SALÃO =====================
+async function iniciarSalao(slug) {
+  S.slug = slug;
+  const cache = ls.get('tcr:pag:' + slug, null);
+  if (cache && cache.dados) { S.pag = cache.dados; rotear(); }
+  else app.innerHTML = esqueletoHome();
+  try {
+    const dados = await apiGet({ api: 'pagina', s: slug });
+    ls.set('tcr:pag:' + slug, { t: Date.now(), dados });
+    const mudou = !S.pag || JSON.stringify(S.pag) !== JSON.stringify(dados);
+    S.pag = dados;
+    if (mudou && (!location.hash || location.hash === '#')) rotear();
+    else if (mudou && !S.passo) rotear();
+  } catch (e) {
+    if (!S.pag) telaErro(e.message, true);
+  }
+}
+
+function rotear() {
+  setCor(S.pag.cor);
+  document.title = S.pag.titulo + ' • Agendamento online';
+  const h = location.hash.replace('#', '');
+  if (h === 'agendar') { if (!S.passo) S.passo = 'servico'; telaFluxo(); }
+  else if (h === 'meus') telaMeus();
+  else { S.passo = ''; telaHome(); }
+}
+function ir(hash) { if (location.hash === '#' + hash) rotear(); else location.hash = hash; window.scrollTo(0, 0); }
+
+function esqueletoHome() {
+  return '<div class="capa" style="background:#E9DFE3"></div><div class="cab"><div class="logo esq" style="border-color:var(--fundo)"></div>' +
+    '<div class="esq" style="height:30px;width:60%;margin:16px 0 8px"></div><div class="esq" style="height:14px;width:80%"></div></div>' +
+    '<section><div class="esq" style="height:64px;margin-bottom:10px"></div><div class="esq" style="height:64px;margin-bottom:10px"></div><div class="esq" style="height:64px"></div></section>';
+}
+
+function telaErro(msg, recarregar) {
+  app.innerHTML = '<div class="corpo centro" style="padding-top:60px"><div class="selo x">!</div><h1 class="serif" style="font-size:24px">Ops!</h1>' +
+    '<p style="color:var(--sub);margin:8px 0 20px">' + esc(msg) + '</p>' + (recarregar ? '<button class="btn" onclick="location.reload()">Tentar de novo</button>' : '') + '</div>';
+}
+
+function telaHome() {
+  const p = S.pag, e = p.estabelecimento;
+  const cats = ['Todos'].concat(p.categorias.length > 1 ? p.categorias : []);
+  const servs = p.servicos.filter(s => S.cat === 'Todos' || (s.categoria || 'Serviços') === S.cat);
+  const primeiro = {}; p.profissionais.forEach(x => { primeiro[x.id] = x.nome.split(' ')[0]; });
+  const multi = p.profissionais.length > 1;
+  const hojeIdx = (new Date().getDay() + 6) % 7;
+  const tokens = ls.get('tcr:meus:' + S.slug, []);
+  const maps = e.endereco ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.endereco) : '';
+  const zap = e.whatsapp ? 'https://wa.me/' + e.whatsapp + '?text=' + encodeURIComponent('Olá! Vim pela agenda online.') : '';
+  app.innerHTML =
+    '<div class="capa"></div>' +
+    '<div class="cab"><div class="logo">' + esc(iniciais(p.titulo)) + '</div>' +
+    '<h1 class="serif">' + esc(p.titulo) + '</h1>' +
+    '<p class="desc">' + esc(e.descricao || p.subtitulo || '') + '</p>' +
+    (p.agora ? '<div class="chip-st' + (p.agora.aberto ? '' : ' fechado') + '"><i></i>' + esc(p.agora.texto) + '</div>' : '') +
+    '<div class="acoes">' +
+      '<a class="acao pri" href="#agendar"><span>' + ICO.cal + '</span>Agendar</a>' +
+      (zap ? '<a class="acao zap" href="' + zap + '" target="_blank" rel="noopener"><span>' + ICO.zap + '</span>WhatsApp</a>' : '') +
+      (e.instagram ? '<a class="acao" href="https://instagram.com/' + encodeURIComponent(e.instagram) + '" target="_blank" rel="noopener"><span>' + ICO.insta + '</span>Instagram</a>' : '') +
+      (maps ? '<a class="acao" href="' + maps + '" target="_blank" rel="noopener"><span>' + ICO.pin + '</span>Como chegar</a>' : '') +
+    '</div></div>' +
+
+    '<section><div class="sec-h"><h2 class="serif">Serviços</h2></div>' +
+    (cats.length > 1 ? '<div class="cats">' + cats.map(c => '<button class="cat' + (c === S.cat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>' : '') +
+    '<div class="lista">' + (servs.length ? servs.map(s =>
+      '<button class="serv" data-sv="' + esc(s.chave) + '"><div class="i"><div class="t">' + esc(s.nome) + '</div><div class="s">' + dur(s.duracaoMin) +
+      (multi ? ' · ' + esc(s.profissionais.map(id => primeiro[id]).join(', ')) : '') + '</div></div>' +
+      '<div class="p">' + moeda(s.preco) + '<small>Agendar</small></div></button>').join('') : '<div class="vazio">Nenhum serviço disponível no momento.</div>') + '</div></section>' +
+
+    (multi ? '<section><div class="sec-h"><h2 class="serif">Nossa equipe</h2></div><div class="equipe">' +
+      p.profissionais.map(x => '<div class="pessoa"><div class="av">' + esc(iniciais(x.nome)) + '</div><b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span></div>').join('') + '</div></section>' : '') +
+
+    '<section id="onde"><div class="sec-h"><h2 class="serif">Onde estamos</h2></div><div class="info">' +
+      (e.endereco ? '<div style="font-weight:600">' + esc(e.endereco) + '</div><a class="link-cor" style="display:inline-block;margin-top:6px" href="' + maps + '" target="_blank" rel="noopener">Abrir no mapa</a>' : '') +
+      '<div class="horas-f">' + p.horarioFuncionamento.map((h, i) => '<span class="' + (i === hojeIdx ? 'hoje' : '') + '">' + esc(h.dia) + (i === hojeIdx ? ' (hoje)' : '') + '</span><span class="' + (i === hojeIdx ? 'hoje' : '') + '">' + esc(h.texto) + '</span>').join('') + '</div>' +
+    '</div></section>' +
+
+    '<section><a class="meus-card" href="#meus"><span class="ic">' + ICO.user + '</span><span style="flex:1"><b style="display:block">Meus agendamentos</b><span style="font-size:12.5px;color:var(--sub)">' +
+      (tokens.length ? 'Ver ou cancelar seus horários' : 'Seus horários marcados neste celular aparecem aqui') + '</span></span><span aria-hidden="true" style="color:#A08F96;font-size:22px">›</span></a></section>' +
+    '<p class="rodape">Agenda online por <b>' + esc(CFG.MARCA) + '</b></p>' +
+    '<div class="barra"><div class="barra-in"><a class="btn" href="#agendar">Agendar horário</a></div></div>';
+
+  app.querySelectorAll('.cat').forEach(b => b.onclick = () => { S.cat = b.dataset.cat; telaHome(); });
+  app.querySelectorAll('.serv').forEach(b => b.onclick = () => escolherServico(b.dataset.sv, true));
+}
+
+// ===================== FLUXO DE AGENDAMENTO =====================
+function profsDoServico(s) { return S.pag.profissionais.filter(p => s.profissionais.indexOf(p.id) >= 0); }
+function precisaProf() { return S.servico && profsDoServico(S.servico).length > 1; }
+function passosTotais() { return precisaProf() ? 4 : 3; }
+function numPasso() { const ordem = precisaProf() ? ['servico', 'prof', 'horario', 'dados'] : ['servico', 'horario', 'dados']; return ordem.indexOf(S.passo) + 1; }
+
+function escolherServico(chave, vindoDaHome) {
+  S.servico = S.pag.servicos.find(s => s.chave === chave);
+  S.data = ''; S.hora = ''; S.agenda = null; S.horas = {};
+  const ps = profsDoServico(S.servico);
+  if (ps.length === 1) { S.profId = ps[0].id; S.passo = 'horario'; }
+  else { S.profId = null; S.passo = 'prof'; }
+  if (vindoDaHome && location.hash !== '#agendar') { location.hash = 'agendar'; } else telaFluxo();
+  if (S.profId) carregarAgenda();
+}
+
+function cabecalhoFluxo(titulo, voltar) {
+  const n = numPasso(), t = passosTotais();
+  let prog = ''; for (let i = 1; i <= t; i++) prog += '<i class="' + (i <= n ? 'on' : '') + '"></i>';
+  return '<div class="topo"><button class="voltar" id="voltar" aria-label="Voltar">' + ICO.back + '</button><div><small>' + esc(S.pag.titulo) + ' · Passo ' + n + ' de ' + t + '</small><h1 class="serif">' + titulo + '</h1></div></div><div class="prog">' + prog + '</div>';
+}
+
+function telaFluxo() {
+  window.scrollTo(0, 0);
+  if (S.passo === 'servico') return passoServico();
+  if (S.passo === 'prof') return passoProf();
+  if (S.passo === 'horario') return passoHorario();
+  if (S.passo === 'dados') return passoDados();
+}
+
+function resumoServico() {
+  const s = S.servico;
+  return '<div class="resumo"><span class="ic" style="width:42px;height:42px;border-radius:12px;background:var(--cor-s);color:var(--cor);display:flex;align-items:center;justify-content:center">' + ICO.star + '</span>' +
+    '<div style="flex:1"><div class="t">' + esc(s.nome) + '</div><div class="s">' + dur(s.duracaoMin) + ' · ' + moeda(s.preco) + '</div></div>' +
+    '<button class="link-cor" id="trocarServ" style="min-height:44px">Trocar</button></div>';
+}
+
+function passoServico() {
+  const grupos = {}, ordem = [];
+  S.pag.servicos.forEach(s => { const c = s.categoria || 'Serviços'; if (!grupos[c]) { grupos[c] = []; ordem.push(c); } grupos[c].push(s); });
+  app.innerHTML = cabecalhoFluxo('Escolha o serviço') + '<div class="corpo">' +
+    ordem.map(c => (ordem.length > 1 ? '<div class="rotulo">' + esc(c) + '</div>' : '') + '<div class="lista">' + grupos[c].map(s =>
+      '<button class="serv" data-sv="' + esc(s.chave) + '"><div class="i"><div class="t">' + esc(s.nome) + '</div><div class="s">' + dur(s.duracaoMin) + '</div></div><div class="p">' + moeda(s.preco) + '</div></button>').join('') + '</div>').join('') + '</div>';
+  $('#voltar').onclick = () => ir('');
+  app.querySelectorAll('.serv').forEach(b => b.onclick = () => escolherServico(b.dataset.sv));
+}
+
+function passoProf() {
+  const ps = profsDoServico(S.servico);
+  app.innerHTML = cabecalhoFluxo('Com quem?') + '<div class="corpo">' + resumoServico() + '<div class="rotulo">Profissional</div><div class="profs">' +
+    (S.pag.permitirQualquer ? '<button class="prof" data-p="*"><span class="av">✦</span><span><b>Qualquer profissional</b><span>Mostra todos os horários livres</span></span></button>' : '') +
+    ps.map(p => '<button class="prof" data-p="' + esc(p.id) + '"><span class="av">' + esc(iniciais(p.nome)) + '</span><span><b>' + esc(p.nome) + '</b><span>' + esc(p.especialidade || '') + '</span></span></button>').join('') + '</div></div>';
+  $('#voltar').onclick = () => { S.passo = 'servico'; telaFluxo(); };
+  $('#trocarServ').onclick = () => { S.passo = 'servico'; telaFluxo(); };
+  app.querySelectorAll('.prof').forEach(b => b.onclick = () => { S.profId = b.dataset.p; S.data = ''; S.hora = ''; S.agenda = null; S.horas = {}; S.passo = 'horario'; telaFluxo(); carregarAgenda(); });
+}
+
+async function carregarAgenda() {
+  const chave = S.servico.chave + '|' + S.profId;
+  try {
+    const r = await apiGet({ api: 'agenda', s: S.slug, servico: S.servico.chave, prof: S.profId });
+    if (!S.servico || chave !== S.servico.chave + '|' + S.profId) return;
+    S.agenda = r.dias; S.data = r.data; if (r.data) S.horas[r.data] = r.horarios;
+    if (S.passo === 'horario') passoHorario();
+  } catch (e) { if (S.passo === 'horario') $('#areaHoras').innerHTML = '<div class="erro-box">' + esc(e.message) + '</div><button class="btn sec" style="margin-top:12px" onclick="carregarAgenda()">Tentar de novo</button>'; }
+}
+
+async function carregarHoras(data) {
+  S.data = data; S.hora = '';
+  passoHorario();
+  if (S.horas[data]) return;
+  try {
+    const hs = await apiGet({ api: 'horarios', s: S.slug, servico: S.servico.chave, prof: S.profId, data });
+    S.horas[data] = hs;
+    if (S.data === data && S.passo === 'horario') passoHorario();
+  } catch (e) { $('#areaHoras').innerHTML = '<div class="erro-box">' + esc(e.message) + '</div>'; }
+}
+
+function nomeProf(id) { if (id === '*') return 'Profissional disponível'; const p = S.pag.profissionais.find(x => x.id === id); return p ? p.nome : ''; }
+
+function passoHorario() {
+  const scrollDias = $('#dias') ? $('#dias').scrollLeft : 0;
+  let dias = '', horas = '';
+  if (!S.agenda) {
+    dias = '<div class="dias">' + Array(6).fill('<div class="esq" style="flex:0 0 58px;height:66px;border-radius:16px"></div>').join('') + '</div>';
+    horas = '<div class="grade">' + Array(8).fill('<div class="esq" style="height:46px"></div>').join('') + '</div>';
+  } else if (!S.agenda.some(d => d.livres)) {
+    horas = '<div class="aviso-box">Não há horários livres nos próximos dias para este serviço.' + (S.pag.estabelecimento.whatsapp ? ' Fale com o estabelecimento pelo WhatsApp.' : '') + '</div>';
+  } else {
+    dias = '<div class="dias" id="dias">' + S.agenda.map(d => '<button class="dia' + (d.data === S.data ? ' on' : '') + '" data-d="' + d.data + '"' + (d.livres ? '' : ' disabled aria-disabled="true"') + '><span>' + esc(d.semana) + '</span><b>' + esc(d.dia) + '</b><em>' + esc(d.mes) + '</em></button>').join('') + '</div>';
+    const hs = S.horas[S.data];
+    if (!hs) horas = '<div class="spin" role="status" aria-label="Carregando horários"></div>';
+    else if (!hs.length) horas = '<div class="vazio">Sem horários livres neste dia.</div>';
+    else {
+      const g = { 'Manhã': [], 'Tarde': [], 'Noite': [] };
+      hs.forEach(h => { const n = parseInt(h.hora, 10); g[n < 12 ? 'Manhã' : n < 18 ? 'Tarde' : 'Noite'].push(h.hora); });
+      horas = Object.keys(g).filter(k => g[k].length).map(k => '<div class="rotulo">' + k + '</div><div class="grade">' + g[k].map(h => '<button class="hora' + (h === S.hora ? ' on' : '') + '" data-h="' + h + '">' + h + '</button>').join('') + '</div>').join('');
+    }
+  }
+  const dataTxt = S.data ? new Date(S.data + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+  app.innerHTML = cabecalhoFluxo('Escolha o horário') + '<div class="corpo">' + resumoServico() +
+    '<div class="rotulo">' + esc(nomeProf(S.profId)) + '</div>' + dias + '<div id="areaHoras">' + horas + '</div></div>' +
+    '<div class="barra"><div class="barra-in"><div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--sub)">' + esc(cap(dataTxt)) + '</div><div style="font-weight:700">' + (S.hora ? 'às ' + S.hora : 'Escolha um horário') + '</div></div>' +
+    '<button class="btn" id="continuar" style="width:auto;padding:15px 24px"' + (S.hora ? '' : ' disabled') + '>Continuar</button></div></div>';
+  if ($('#dias')) {
+    $('#dias').scrollLeft = scrollDias;
+    const sel = app.querySelector('.dia.on'); if (sel && !scrollDias) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  $('#voltar').onclick = () => { S.passo = precisaProf() ? 'prof' : 'servico'; telaFluxo(); };
+  $('#trocarServ').onclick = () => { S.passo = 'servico'; telaFluxo(); };
+  app.querySelectorAll('.dia').forEach(b => b.onclick = () => carregarHoras(b.dataset.d));
+  app.querySelectorAll('.hora').forEach(b => b.onclick = () => {
+    S.hora = b.dataset.h;
+    app.querySelectorAll('.hora').forEach(x => x.classList.toggle('on', x === b));
+    const bt = $('#continuar'); bt.disabled = false;
+    bt.parentElement.querySelector('div > div:last-child').textContent = 'às ' + S.hora;
+  });
+  $('#continuar').onclick = () => { if (S.hora) { S.passo = 'dados'; telaFluxo(); } };
+}
+
+function mascara(v) {
+  const d = v.replace(/\D/g, '').slice(0, 11);
+  if (d.length <= 2) return d.length ? '(' + d : '';
+  if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+}
+
+function passoDados() {
+  const eu = ls.get('tcr:cliente', { nome: '', fone: '' });
+  const dataTxt = new Date(S.data + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  app.innerHTML = cabecalhoFluxo('Seus dados') + '<div class="corpo">' +
+    '<div class="ficha" style="margin-top:6px"><div class="l">' + ICO.star + '<span><b>' + esc(S.servico.nome) + '</b> · ' + moeda(S.servico.preco) + '</span></div>' +
+    '<div class="l">' + ICO.user + '<span>' + esc(nomeProf(S.profId)) + '</span></div>' +
+    '<div class="l">' + ICO.clock + '<span>' + esc(cap(dataTxt)) + ' às <b>' + S.hora + '</b></span></div></div>' +
+    '<label class="c" for="fNome">Seu nome</label><input class="inp" id="fNome" autocomplete="name" placeholder="Nome e sobrenome" value="' + esc(eu.nome) + '">' +
+    '<label class="c" for="fFone">WhatsApp</label><input class="inp" id="fFone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" value="' + esc(mascara(eu.fone || '')) + '">' +
+    '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">' + (S.pag.confirmacaoManual ? 'O estabelecimento confirma o seu pedido e você recebe o aviso no WhatsApp.' : 'Você recebe a confirmação e o lembrete no WhatsApp.') + '</p>' +
+    '<div id="msg"></div></div>' +
+    '<div class="barra"><div class="barra-in"><button class="btn" id="confirmar">' + (S.pag.confirmacaoManual ? 'Enviar pedido' : 'Confirmar agendamento') + '</button></div></div>';
+  $('#voltar').onclick = () => { S.passo = 'horario'; telaFluxo(); };
+  const f = $('#fFone'); f.oninput = () => { f.value = mascara(f.value); };
+  $('#confirmar').onclick = confirmar;
+}
+
+async function confirmar() {
+  const nome = $('#fNome').value.trim(), fone = $('#fFone').value.replace(/\D/g, '');
+  const msg = m => { $('#msg').innerHTML = '<div class="erro-box">' + esc(m) + '</div>'; };
+  if (nome.length < 2) return msg('Informe seu nome.');
+  if (fone.length < 10) return msg('Informe seu WhatsApp com DDD.');
+  const b = $('#confirmar'); const txt = b.textContent; b.disabled = true; b.textContent = 'Confirmando…';
+  try {
+    const r = await apiPost({ api: 'agendar', s: S.slug, servico: S.servico.chave, prof: S.profId, data: S.data, hora: S.hora, nome, whatsapp: fone });
+    ls.set('tcr:cliente', { nome, fone });
+    const lista = ls.get('tcr:meus:' + S.slug, []); lista.unshift(r.token); ls.set('tcr:meus:' + S.slug, lista.slice(0, 20));
+    S.horas = {}; S.agenda = null;
+    telaSucesso(r);
+  } catch (e) {
+    b.disabled = false; b.textContent = txt; msg(e.message);
+    if (/preenchido/.test(e.message)) { S.horas = {}; S.hora = ''; }
+  }
+}
+
+function telaSucesso(r) {
+  const pend = r.status === 'pendente';
+  S.passo = '';
+  app.innerHTML = '<div class="corpo centro" style="padding-top:30px"><div class="selo ' + (pend ? 'pend' : 'ok') + '">' + (pend ? '…' : '✓') + '</div>' +
+    '<h1 class="serif" style="font-size:26px">' + (pend ? 'Pedido enviado!' : 'Agendamento confirmado!') + '</h1>' +
+    '<p style="color:var(--sub);margin-top:6px">' + (pend ? 'Aguarde a confirmação do estabelecimento pelo WhatsApp.' : 'Você vai receber a confirmação no WhatsApp.') + '</p></div>' +
+    '<div class="corpo"><div class="ficha" style="text-align:left"><div class="l">' + ICO.star + '<span><b>' + esc(r.servico) + '</b></span></div>' +
+    '<div class="l">' + ICO.user + '<span>' + esc(r.profissional) + (r.local ? ' · ' + esc(r.local) : '') + '</span></div>' +
+    '<div class="l">' + ICO.clock + '<span>' + esc(cap(r.dataExtenso)) + ' às <b>' + esc(r.hora) + '</b></span></div>' +
+    (r.endereco ? '<div class="l">' + ICO.pin + '<span>' + esc(r.endereco) + '</span></div>' : '') + '</div>' +
+    '<a class="btn" style="margin-top:18px" href="' + esc(r.gcal) + '" target="_blank" rel="noopener">Adicionar à minha agenda</a>' +
+    '<a class="btn sec" style="margin-top:10px" href="#meus">Ver meus agendamentos</a>' +
+    '<button class="btn sec" style="margin-top:10px" id="inicio">Voltar ao início</button></div>';
+  $('#inicio').onclick = () => { history.replaceState(null, '', location.pathname); rotear(); };
+  window.scrollTo(0, 0);
+}
+
+// ===================== MEUS AGENDAMENTOS =====================
+async function telaMeus() {
+  S.passo = '';
+  const tokens = ls.get('tcr:meus:' + S.slug, []);
+  app.innerHTML = '<div class="topo"><button class="voltar" id="voltar" aria-label="Voltar">' + ICO.back + '</button><div><small>' + esc(S.pag.titulo) + '</small><h1 class="serif">Meus agendamentos</h1></div></div>' +
+    '<div class="corpo" id="lista">' + (tokens.length ? '<div class="spin" role="status" aria-label="Carregando"></div>' : '') + '</div>';
+  $('#voltar').onclick = () => ir('');
+  if (!tokens.length) { $('#lista').innerHTML = '<div class="vazio">Nenhum agendamento feito neste celular ainda.</div><a class="btn" href="#agendar">Agendar horário</a>'; return; }
+  try {
+    const itens = await apiGet({ api: 'meus', tokens: tokens.join(',') });
+    const validos = itens.map(i => i.token);
+    ls.set('tcr:meus:' + S.slug, tokens.filter(t => validos.indexOf(t) >= 0));
+    const rot = { confirmado: 'Confirmado', pendente: 'Aguardando', cancelado: 'Cancelado', concluido: 'Concluído', faltou: 'Não compareceu' };
+    const futuros = itens.filter(i => !i.passado && (i.status === 'confirmado' || i.status === 'pendente'));
+    const outros = itens.filter(i => futuros.indexOf(i) < 0);
+    const card = i => '<div class="ficha"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(i.servico) + '</b><span class="st ' + i.status + '">' + (rot[i.status] || i.status) + '</span></div>' +
+      '<div class="l">' + ICO.clock + '<span>' + esc(cap(i.dataExtenso)) + ' às ' + esc(i.hora) + '</span></div>' +
+      '<div class="l">' + ICO.user + '<span>' + esc(i.profissional) + '</span></div>' +
+      (i.podeCancelar ? '<button class="btn sec" style="margin-top:10px;color:var(--erro);background:#FDECEC" data-cancel="' + esc(i.token) + '">Cancelar agendamento</button>' :
+        (!i.passado && (i.status === 'confirmado' || i.status === 'pendente') ? '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">Para cancelar com menos de ' + i.prazoHoras + 'h de antecedência, fale com o estabelecimento.</p>' : '')) + '</div>';
+    $('#lista').innerHTML = (futuros.length ? '<div class="rotulo">Próximos</div>' + futuros.map(card).join('') : '<div class="vazio">Você não tem horários marcados.</div>') +
+      (outros.length ? '<div class="rotulo" style="margin-top:24px">Anteriores</div>' + outros.slice(0, 10).map(card).join('') : '') +
+      '<a class="btn" style="margin-top:20px" href="#agendar">Agendar outro horário</a>';
+    app.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelarToken(b.dataset.cancel, b, telaMeus));
+  } catch (e) { $('#lista').innerHTML = '<div class="erro-box">' + esc(e.message) + '</div><button class="btn sec" style="margin-top:12px" onclick="telaMeus()">Tentar de novo</button>'; }
+}
+
+async function cancelarToken(token, b, depois) {
+  if (b.dataset.confirma !== '1') { b.dataset.confirma = '1'; b.textContent = 'Toque de novo para confirmar'; return; }
+  b.disabled = true; b.textContent = 'Cancelando…';
+  try { await apiPost({ api: 'cancelar', token }); toast('Agendamento cancelado'); depois(); }
+  catch (e) { b.disabled = false; b.dataset.confirma = ''; b.textContent = 'Cancelar agendamento'; toast(e.message); }
+}
+
+// ===================== LINK DO WHATSAPP (/c/TOKEN) =====================
+async function telaToken(token) {
+  app.innerHTML = '<div class="spin" style="margin-top:80px" role="status" aria-label="Carregando"></div>';
+  try {
+    const r = await apiGet({ api: 'agendamento', token });
+    setCor(r.cor);
+    document.title = r.titulo + ' • Meu agendamento';
+    const rot = { confirmado: 'Confirmado', pendente: 'Aguardando confirmação', cancelado: 'Cancelado', concluido: 'Concluído', faltou: 'Não compareceu' };
+    const aberto = (r.status === 'confirmado' || r.status === 'pendente') && !r.passado;
+    app.innerHTML = '<div class="capa" style="height:120px"></div><div class="cab" style="margin-top:-40px"><div class="logo" style="width:72px;height:72px;font-size:26px">' + esc(iniciais(r.titulo)) + '</div>' +
+      '<h1 class="serif" style="font-size:26px">' + esc(r.titulo) + '</h1><p class="desc">Seu agendamento</p></div>' +
+      '<div class="corpo"><div class="ficha"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(r.servico) + '</b><span class="st ' + r.status + '">' + (r.passado && aberto ? 'Realizado' : rot[r.status] || r.status) + '</span></div>' +
+      '<div class="l">' + ICO.clock + '<span>' + esc(cap(r.dataExtenso)) + ' às ' + esc(r.hora) + '</span></div>' +
+      '<div class="l">' + ICO.user + '<span>' + esc(r.profissional) + '</span></div>' +
+      (r.endereco ? '<div class="l">' + ICO.pin + '<span>' + esc(r.endereco) + '</span></div>' : '') + '</div>' +
+      (r.podeCancelar ? '<button class="btn" style="margin-top:16px;background:var(--erro)" id="cancelar">Cancelar agendamento</button>' :
+        (aberto ? '<div class="aviso-box">O cancelamento online vai até ' + r.prazoHoras + 'h antes do horário. Para cancelar agora, fale com o estabelecimento.</div>' + (r.foneSalao ? '<a class="btn zap" style="margin-top:12px" href="https://wa.me/' + esc(r.foneSalao) + '" target="_blank" rel="noopener">Falar no WhatsApp</a>' : '') : '')) +
+      (r.slug ? '<a class="btn sec" style="margin-top:10px" href="/' + esc(r.slug) + '">' + (r.status === 'cancelado' ? 'Agendar novamente' : 'Ver página do salão') + '</a>' : '') + '</div>';
+    if (r.slug) { const l = ls.get('tcr:meus:' + r.slug, []); if (l.indexOf(token) < 0) { l.unshift(token); ls.set('tcr:meus:' + r.slug, l.slice(0, 20)); } }
+    if (r.podeCancelar) $('#cancelar').onclick = () => cancelarToken(token, $('#cancelar'), () => telaToken(token));
+  } catch (e) { telaErro(e.message, true); }
+}
+
+// ===================== PÁGINA DE VENDAS =====================
+function landing() {
+  document.title = CFG.MARCA + ' — Agenda online com avisos no WhatsApp';
+  setCor('#6C3BD1');
+  app.className = '';
+  const zap = 'https://wa.me/' + CFG.WHATSAPP_CONTATO + '?text=' + encodeURIComponent('Olá! Quero conhecer o ' + CFG.MARCA + ' para o meu negócio.');
+  app.innerHTML = '<div class="land"><nav><div class="marca"><i>✓</i>' + esc(CFG.MARCA) + '</div><a href="/painel" style="font-weight:700;font-size:14px">Entrar no painel</a></nav>' +
+    '<h1>Sua agenda online, com <em>avisos no WhatsApp</em> que chegam de verdade.</h1>' +
+    '<p class="l">Para salões, barbearias, manicures, esteticistas e designers. Seu cliente agenda sozinho pelo celular, recebe confirmação e lembrete, e você para de perder tempo com faltas.</p>' +
+    '<a class="bt" href="' + zap + '" target="_blank" rel="noopener">Quero para o meu negócio</a><a class="bt s" href="/studiobela">Ver demonstração</a>' +
+    '<div class="g3"><div class="c3"><h3>Página do seu salão</h3><p>Serviços, equipe, horários e localização num link só, para Instagram e Google.</p></div>' +
+    '<div class="c3"><h3>Agendamento 24h</h3><p>O cliente escolhe serviço, profissional, dia e horário livre. Sem troca de mensagens.</p></div>' +
+    '<div class="c3"><h3>Suporte de verdade</h3><p>Atendimento próximo, de quem entende o seu dia a dia.</p></div></div>' +
+    '<div class="c3" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><div style="color:var(--sub);font-size:14px">Plano por profissional</div><div style="font-size:30px;font-weight:800">' + esc(CFG.PRECO) + ' <small style="font-size:14px;font-weight:500;color:var(--sub)">/mês</small></div></div><a class="bt" style="margin:0" href="' + zap + '" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>';
+}
+</script>
+</body>
+</html>
