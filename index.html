@@ -132,6 +132,18 @@ label.c{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
 .unid-b.on{border-color:var(--cor);background:var(--cor-s)}
 .unid-b.on b{color:var(--cor-tx)}
 .unid-b.on b:after{content:'✓';margin-left:auto;font-size:13px}
+/* galeria */
+.galx{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.galx::-webkit-scrollbar{display:none}
+.galx button{flex:none;width:44%;max-width:220px;aspect-ratio:1/1;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--cor-s);padding:0}
+.galx img{width:100%;height:100%;object-fit:cover;display:block}
+.lbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lbox img{max-width:100%;max-height:78vh;border-radius:12px}
+.lbox p{color:#fff;margin-top:12px;font-size:14px;text-align:center}
+.lbox .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:20px}
+.lbox .nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+.lbox .nv.a{left:10px}.lbox .nv.p{right:10px}
+.tema-barbearia .galx button{border-radius:10px}
 /* loja */
 .loja-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .prod{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(42,31,36,.06)}
@@ -375,6 +387,7 @@ window.addEventListener('hashchange', () => { if (S.pag) rotear(); });
 function abrirPainel(qual) {
   qual = qual === 'admin' ? 'admin' : 'painel';
   document.body.innerHTML = '<iframe id="painel" title="Painel" src="' + CFG.API + '?view=' + qual + '"></iframe>';
+  document.querySelector('meta[name=theme-color]').setAttribute('content', '#0D0D0F');
   document.title = (qual === 'admin' ? 'Administrador' : 'Painel') + ' • ' + CFG.MARCA;
 }
 
@@ -430,6 +443,7 @@ function telaHome() {
   const zap = e.whatsapp ? 'https://wa.me/' + e.whatsapp + '?text=' + encodeURIComponent('Olá! Vim pela agenda online.') : '';
   const unids = p.unidades || [];
   const loja = p.loja || [];
+  const gal = p.galeria || [];
   const catsLoja = [...new Set(loja.map(x => x.categoria).filter(Boolean))];
   app.innerHTML =
     capaHtml(p.capa) +
@@ -453,6 +467,9 @@ function telaHome() {
       (multi ? ' · ' + esc(s.profissionais.map(id => primeiro[id]).join(', ')) : '') + '</div></div>' +
       '<div class="p">' + moeda(s.preco) + '<small>Agendar</small></div></button>').join('') : '<div class="vazio">Nenhum serviço disponível no momento.</div>') + '</div></section>' +
 
+    (gal.length ? '<section><div class="sec-h"><h2 class="serif">Nossos trabalhos</h2><span style="font-size:12.5px;color:var(--sub)">' + gal.length + ' foto' + (gal.length > 1 ? 's' : '') + '</span></div>' +
+      '<div class="galx">' + gal.map((f, i) => '<button data-gi="' + i + '" aria-label="Ver foto"><img src="' + esc(f.url) + '" alt="' + esc(f.legenda || 'Trabalho') + '" loading="lazy"></button>').join('') + '</div></section>' : '') +
+
     (loja.length ? '<section id="loja"><div class="sec-h"><h2 class="serif">Loja</h2><span style="font-size:12.5px;color:var(--sub)">Peça pelo WhatsApp</span></div>' +
       '<div class="loja-g">' + loja.map(x => '<div class="prod" data-pd="' + esc(x.id) + '"><div class="f"' + (x.foto ? ' style="background-image:url(\'' + esc(x.foto) + '\')"' : '') + '>' + (x.foto ? '' : '🛍️') + '</div>' +
         '<div class="c"><div class="t">' + esc(x.nome) + '</div>' + (x.descricao ? '<div class="d">' + esc(x.descricao) + '</div>' : '') +
@@ -474,7 +491,19 @@ function telaHome() {
 
   app.querySelectorAll('.cat').forEach(b => b.onclick = () => { S.cat = b.dataset.cat; telaHome(); });
   if (loja.length) ligarLoja();
+  app.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => abrirFoto(gal, Number(b.dataset.gi)));
   app.querySelectorAll('.serv').forEach(b => b.onclick = () => escolherServico(b.dataset.sv, true));
+}
+
+function abrirFoto(lista, i) {
+  const bx = document.createElement('div'); bx.className = 'lbox';
+  const mostrar = () => { bx.innerHTML = '<button class="x" aria-label="Fechar">✕</button>' + (lista.length > 1 ? '<button class="nv a" aria-label="Anterior">‹</button><button class="nv p" aria-label="Próxima">›</button>' : '') +
+    '<img src="' + esc(lista[i].url) + '" alt="">' + (lista[i].legenda ? '<p>' + esc(lista[i].legenda) + '</p>' : '');
+    bx.querySelector('.x').onclick = () => bx.remove();
+    if (lista.length > 1) { bx.querySelector('.a').onclick = e => { e.stopPropagation(); i = (i - 1 + lista.length) % lista.length; mostrar(); }; bx.querySelector('.p').onclick = e => { e.stopPropagation(); i = (i + 1) % lista.length; mostrar(); }; }
+  };
+  bx.onclick = e => { if (e.target === bx) bx.remove(); };
+  mostrar(); document.body.appendChild(bx);
 }
 
 // ===================== LOJA (pedido pelo WhatsApp) =====================
@@ -757,8 +786,15 @@ function landing() {
   document.querySelector('meta[name=theme-color]').setAttribute('content', '#0B0B0D');
   document.body.classList.add('pg-land');
   app.className = '';
-  const zap = t => 'https://wa.me/' + CFG.WHATSAPP_CONTATO + '?text=' + encodeURIComponent(t || ('Olá! Quero conhecer o ' + CFG.MARCA + ' para o meu negócio.'));
+  const qInd = new URLSearchParams(location.search).get('indicacao');
+  if (qInd) ls.set('tcr:indicacao', String(qInd).replace(/[^a-z0-9-]/gi, '').slice(0, 60));
+  const ind = ls.get('tcr:indicacao', '');
+  const zap = t => 'https://wa.me/' + CFG.WHATSAPP_CONTATO + '?text=' + encodeURIComponent((t || ('Olá! Quero conhecer o ' + CFG.MARCA + ' para o meu negócio.')) + (ind ? '\n\n(Indicação: ' + ind + ')' : ''));
   const z = (txt, cls, msg) => '<a class="bt ' + (cls || '') + '" href="' + zap(msg) + '" target="_blank" rel="noopener">' + txt + '</a>';
+  const plano = (tg, nome, preco, per, ds, dest, itens, nao) => '<div class="pl' + (dest ? ' dest' : '') + '"><div class="tg">' + tg + (dest ? ' • mais escolhido' : '') + '</div><h3>' + nome + '</h3>' +
+    '<div class="pr" style="white-space:nowrap;' + (per ? 'font-size:38px' : 'font-size:30px;margin-top:16px') + '">' + preco + (per ? ' <small>' + per + '</small>' : '') + '</div><div class="ds">' + ds + '</div><div class="tst">✓ 7 dias grátis para testar</div>' +
+    '<ul>' + itens.map(i => '<li>' + i + '</li>').join('') + nao.map(i => '<li class="n">' + i + '</li>').join('') + '</ul>' +
+    z(per ? 'Testar grátis' : 'Falar com a gente', dest ? '' : 's', 'Olá! Quero testar o plano ' + nome + ' do ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>';
   const card = (ic, t, p) => '<div class="c3"><div class="ic">' + ic + '</div><h3>' + t + '</h3><p>' + p + '</p></div>';
   app.innerHTML = '<div class="land"><div class="w">' +
     '<nav><div class="marca"><i>✓</i>TCR <b>Agenda</b></div><a class="ent" href="/painel">Entrar no painel</a></nav>' +
@@ -768,7 +804,7 @@ function landing() {
       '<h1>Sua agenda online,<br><em>aberta 24h por dia</em></h1>' +
       '<p class="l">Seu cliente escolhe o serviço, o profissional e o horário pelo celular, a qualquer hora. Você ganha um site com a sua cara e um painel completo para controlar tudo.</p>' +
       '<div class="bts">' + z('🎁 Testar grátis por 7 dias', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div>' +
-      '<div class="mini-ok"><span>7 dias grátis</span><span>Sem instalar aplicativo</span><span>Pronto em 1 dia</span><span>Suporte próximo</span></div>' +
+      '<div class="mini-ok"><span>7 dias grátis</span><span>Sem taxa de adesão</span><span>Sem fidelidade</span><span>1ª configuração grátis</span></div>' +
     '</div><div class="cel"><div class="tl"><iframe src="/barbearia" title="Demonstração" loading="lazy"></iframe></div>' +
       '<div class="bdg">🕐 24h • 7 dias</div><div class="bdg2"><b>✓</b> Confirmado no WhatsApp</div></div></section>' +
 
@@ -779,7 +815,7 @@ function landing() {
       '<p class="l">Nada de ligar, esperar resposta ou mandar mensagem fora de hora.</p>' +
       '<ul class="lst"><li>Agenda 24h por dia, 7 dias por semana</li><li>Escolhe serviço, profissional, dia e horário livre em poucos toques</li>' +
       '<li>Confirmação e lembretes no WhatsApp*</li><li>Consulta e cancela os próprios agendamentos pelo link</li><li>Adiciona o horário à agenda do celular</li></ul>' +
-      '<p class="ds" style="color:#71717A;font-size:13px;margin-top:14px">* Avisos no WhatsApp disponíveis nos planos com integração.</p></div>' +
+      '<p class="ds" style="color:#71717A;font-size:13px;margin-top:14px">* Avisos no WhatsApp nos planos Studio, Pro e Rede.</p></div>' +
       '<div class="wa"><div class="bl"><em>Confirmação</em><br>✅ Olá, Mariana! Seu horário está <b>confirmado</b>: Corte + barba com Diego, terça 22/12 às 10:00.</div>' +
       '<div class="bl"><em>Lembrete 24h antes</em><br>⏰ Amanhã às 10:00 você tem horário na Barbearia Navalha.</div>' +
       '<div class="bl"><em>Lembrete 2h antes</em><br>💈 Faltam 2 horas! Precisa remarcar? É só tocar no link.</div></div></section>' +
@@ -789,6 +825,7 @@ function landing() {
       '<div class="cores"><i style="background:#D4A24C"></i><i style="background:#D62828"></i><i style="background:#1E88E5"></i><i style="background:#B5545F"></i><i style="background:#4E6B4A"></i><i style="background:#6C3BD1"></i></div>' +
       '<div class="g3">' + card('🖼️', 'Logo e capa', 'Envie as imagens direto do celular. O sistema ajusta o tamanho sozinho.') +
       card('🎨', 'Cores e temas', 'Tema escuro para barbearias ou claro e delicado para salões e estética.') +
+      card('🌐', 'Domínio próprio', 'Já tem (ou quer ter) um domínio como suabarbearia.com.br? Ele leva direto para a sua agenda.') +
       card('🔗', 'Link próprio', 'agenda.tcrcontrol.com.br/<b>seunegocio</b>, e um link para cada profissional, se quiser.') + '</div></section>' +
 
     '<section class="sec"><h2>Painel completo <em>na sua mão</em></h2>' +
@@ -804,7 +841,8 @@ function landing() {
       card('💬', 'Mensagens do seu jeito', 'Personalize os textos enviados ao cliente, com prévia antes de salvar.') +
       card('💰', 'Comissões', 'Defina o % de cada serviço e veja quanto cada profissional tem a receber no período.') +
       card('🏬', 'Várias unidades', 'Tem mais de um endereço? O cliente escolhe a unidade e você vê tudo num só painel.') +
-      card('🛍️', 'Loja online', 'Venda produtos pelo seu link. O pedido chega pronto no seu WhatsApp.') + '</div></section>' +
+      card('🛍️', 'Loja online', 'Venda produtos pelo seu link. O pedido chega pronto no seu WhatsApp.') +
+      card('🖼️', 'Galeria de trabalhos', 'Mostre seus cortes, penteados, unhas e sobrancelhas na sua página.') + '</div></section>' +
 
     '<section class="sec dois"><div><h2>Cada profissional <em>com a sua agenda</em></h2>' +
       '<p class="l">Cada profissional entra pelo celular com o próprio código e vê os atendimentos do dia. O dono continua vendo tudo.</p></div>' +
@@ -812,26 +850,38 @@ function landing() {
       [['09:00', 'Rafael Lima', 'Corte'], ['10:00', 'Mariana Costa', 'Corte + barba'], ['11:30', 'Bruno Alves', 'Barba completa'], ['14:00', 'Lucas Prado', 'Pigmentação • toda semana']]
         .map(x => '<div style="display:flex;gap:14px;padding:11px 0;border-top:1px solid #26262B"><b style="color:#D4A24C;width:48px">' + x[0] + '</b><div>' + x[1] + '<div style="font-size:13px;color:#71717A">' + x[2] + '</div></div></div>').join('') + '</div></section>' +
 
-    '<section class="sec" id="planos"><h2>Planos <em>simples</em></h2><p class="l">Sem taxa de adesão escondida. Fale com a gente e monte o plano ideal.</p>' +
-      '<div class="gratis-box"><span class="gratis">🎁 Teste grátis por 7 dias</span><p>Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia. Gostou? É só continuar.</p>' +
+    '<section class="sec" id="planos"><h2>Planos <em>simples</em></h2><p class="l">Escolha pelo tamanho da sua equipe. Sem taxa de adesão escondida.</p>' +
+      '<div class="gratis-box"><span class="gratis">🎁 Teste grátis por 7 dias</span><p>Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia. <b>Sem taxa de adesão, sem fidelidade e a 1ª configuração é por nossa conta.</b></p>' +
       z('Quero testar', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>' +
-      '<div class="planos">' +
-      '<div class="pl dest"><div class="tg">Para quem atende sozinho</div><h3>Agenda Freelancer</h3><div class="pr">' + esc(CFG.PRECO) + ' <small>/mês</small></div><div class="ds">1 profissional • link de agendamento</div><div class="tst">✓ 7 dias grátis para testar</div>' +
-        '<ul><li>Site com a sua cara (logo, capa e cores)</li><li>Agendamento online 24h</li><li>Painel completo: agenda, serviços, preços, folgas</li><li>Clientes e histórico</li><li>Agendamento recorrente</li><li class="n">Sem integração com WhatsApp</li></ul>' +
-        z('Começar teste grátis', '', 'Olá! Quero testar a Agenda Freelancer do ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>' +
-      '<div class="pl"><div class="tg">Para equipes</div><h3>Agenda Estabelecimento</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Valor por profissional</div><div class="tst">✓ 7 dias grátis para testar</div>' +
-        '<ul><li>Tudo do Freelancer</li><li>Vários profissionais, cada um com sua agenda</li><li>Comissão por serviço e relatório por profissional</li><li>Perfis de acesso: adm, supervisor e profissional</li><li>Várias unidades com um só painel</li><li>Link próprio por profissional</li><li>Avisos no WhatsApp: confirmação e lembretes (opcional)</li></ul>' +
-        z('Testar grátis', 's', 'Olá! Quero testar a Agenda por Estabelecimento do ' + CFG.MARCA + ' grátis por 7 dias e saber o valor.') + '</div>' +
-      '<div class="pl"><div class="tg">Módulo extra</div><h3>Loja online</h3><div class="pr" style="font-size:30px;margin-top:16px">Sob consulta</div><div class="ds">Adicione a qualquer plano</div>' +
-        '<ul><li>Vitrine de produtos com foto, preço e descrição</li><li>Cliente monta o pedido no seu link</li><li>Pedido chega pronto no seu WhatsApp</li><li>Retirada ou entrega combinada direto com o cliente</li><li class="n">Módulo financeiro: em breve</li></ul>' +
-        z('Quero a loja', 's', 'Olá! Quero saber do módulo Loja do ' + CFG.MARCA + '.') + '</div>' +
-      '</div></section>' +
+      '<div class="planos" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">' +
+      plano('Para quem atende sozinho', 'Freelancer', 'R$ 19,90', '/mês', '1 profissional', false,
+        ['Link de agendamento 24h', 'Site com a sua cara (logo, capa e cores)', 'Painel: agenda, clientes, serviços e preços', 'Folgas, feriados e recorrência'],
+        ['Sem avisos no WhatsApp']) +
+      plano('Para espaços pequenos', 'Studio', 'R$ 49,90', '/mês', 'Até 3 profissionais', true,
+        ['Tudo do Freelancer', '<b>Avisos no WhatsApp</b>: confirmação e lembretes', '<b>Loja online</b> com pedido no WhatsApp', '<b>Galeria</b> de trabalhos', 'Comissões por serviço', 'Perfis de acesso e link por profissional'], []) +
+      plano('Para salões e barbearias', 'Pro', 'R$ 65,00', '/mês', 'De 4 a 10 profissionais', false,
+        ['Tudo do Studio', '<b>Várias unidades</b> num só painel', 'Agenda geral de todas as unidades', 'Cliente escolhe a unidade no site'], []) +
+      plano('Para redes', 'Rede', 'Sob consulta', '', 'Mais de 10 profissionais', false,
+        ['Tudo do Pro', 'Condição sob medida para a sua rede'], []) +
+      '</div>' +
+      '<h2 style="margin-top:46px;font-size:28px">Módulos <em>extras</em></h2>' +
+      '<div class="g3">' + card('📣', 'Campanhas de marketing', 'Ações sazonais de fidelização: aniversariantes, lembrete de retorno e cartão fidelidade. Contratadas à parte.') +
+      card('💵', 'Módulo financeiro <small style="color:#D4A24C">• em breve</small>', 'Caixa diário, fechamento diário e mensal e lançamentos por comando de voz.') +
+      card('🎟️', 'Clube de assinatura <small style="color:#D4A24C">• em breve</small>', 'Crie planos mensais para os seus clientes, como corte ilimitado, e garanta receita fixa.') + '</div></section>' +
+
+    '<section class="sec dois"><div><span class="gratis">🎁 Indique e ganhe</span><h2 style="margin-top:16px">Ganhe <em>50% de desconto</em></h2>' +
+      '<p class="l">Já é cliente? Indique um colega. Quando ele contratar e pagar a 1ª mensalidade, você ganha 50% de desconto em uma mensalidade. Vale para cada indicação.</p>' +
+      '<div class="bts">' + z('Quero meu link de indicação', 's', 'Olá! Já sou cliente do ' + CFG.MARCA + ' e quero meu link de indicação.') + '</div></div>' +
+      '<div class="c3" style="text-align:center;padding:34px"><div style="font-family:Oswald,sans-serif;font-size:72px;color:#D4A24C;line-height:1">50%</div><div style="color:#A1A1AA;margin-top:8px">de desconto por indicação que contratar</div>' +
+      '<div style="margin-top:18px;display:grid;gap:8px;text-align:left;color:#D4D4D8;font-size:14.5px"><div>1. Pegue seu link no painel, em <b>Divulgar</b></div><div>2. Envie para um colega</div><div>3. Ele contrata e paga a 1ª mensalidade</div><div>4. Seu desconto entra na próxima cobrança</div></div></div></section>' +
 
     '<section class="sec"><h2>Dúvidas <em>frequentes</em></h2><div class="faq">' +
       [['Meu cliente precisa baixar aplicativo?', 'Não. Ele abre o seu link pelo celular ou computador e agenda direto, sem cadastro complicado.'],
        ['Consigo mudar preços e horários sozinho?', 'Sim. Pelo painel você altera serviços, preços, horários, folgas e feriados quando quiser, e o site atualiza na hora.'],
        ['Posso usar o link no Instagram e no WhatsApp?', 'Pode e deve. Coloque o link na bio do Instagram, no status e na mensagem automática do WhatsApp Business.'],
-       ['Como funcionam os avisos no WhatsApp?', 'Nos planos com integração, o cliente recebe a confirmação do agendamento e lembretes antes do horário, pelo WhatsApp oficial. Isso ajuda a reduzir faltas.'],
+       ['Como funcionam os avisos no WhatsApp?', 'Nos planos Studio, Pro e Rede, o cliente recebe a confirmação do agendamento e lembretes antes do horário, pelo WhatsApp oficial. Isso ajuda a reduzir faltas.'],
+       ['Tem taxa de adesão ou fidelidade?', 'Não. Todos os planos são assinaturas mensais, sem taxa de adesão e sem fidelidade: você cancela quando quiser. E a primeira configuração da sua agenda é feita por nós, sem custo.'],
+       ['Posso usar o meu próprio domínio?', 'Pode. Se você já tem um domínio (ou quer registrar um), configuramos para que ele abra direto a sua agenda. O registro e a renovação do domínio ficam por sua conta.'],
        ['Como funciona o teste grátis?', 'Você usa a agenda completa por 7 dias, sem pagar nada. No fim do teste, se gostar, é só continuar com o plano escolhido. Se não gostar, não paga nada.'],
        ['Quanto tempo leva para começar?', 'Normalmente no mesmo dia: cadastramos seus serviços e profissionais, e você já pode divulgar o link.']]
         .map(x => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</div></section>' +
