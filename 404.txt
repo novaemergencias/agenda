@@ -820,7 +820,7 @@ function landing() {
       '<li>Confirmação e lembretes no WhatsApp*</li><li>Consulta e cancela os próprios agendamentos pelo link</li><li>Adiciona o horário à agenda do celular</li></ul>' +
       '<p class="ds" style="color:#71717A;font-size:13px;margin-top:14px">* Avisos no WhatsApp nos planos Studio, Pro e Rede.</p></div>' +
       '<div class="wa"><div class="bl"><em>Confirmação</em><br>✅ Olá, Mariana! Seu horário está <b>confirmado</b>: Corte + barba com Diego, terça 22/12 às 10:00.</div>' +
-      '<div class="bl"><em>Lembrete 24h antes</em><br>⏰ Amanhã às 10:00 você tem horário na Barbearia Navalha.</div>' +
+      '<div class="bl"><em>Lembrete 1h antes</em><br>⏰ Daqui a 1 hora, às 10:00, você tem horário na Barbearia Navalha.</div>' +
       '<div class="bl"><em>Lembrete 2h antes</em><br>💈 Faltam 2 horas! Precisa remarcar? É só tocar no link.</div></div></section>' +
 
     '<section class="sec"><h2>Uma agenda <em>com a sua cara</em></h2>' +
