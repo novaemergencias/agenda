@@ -284,7 +284,7 @@ body.tema-barbearia{--fundo:#0D0D0F;--card:#18181B;--tx:#F4F4F5;--sub:#A1A1AA;--
 <script>
 // ===================== CONFIGURAÇÃO =====================
 const CFG = {
-  API: 'https://script.google.com/macros/s/AKfycbx1y69CdscRghfNsUlhMP2vVJDxUSYLOcuCj62hHjHABZU-Bzp2kv_WeaCG-s8Lf249/exec',
+  API: 'https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec',
   MARCA: 'TCR Agenda',
   WHATSAPP_CONTATO: '5511998609804',   // seu número (página de vendas)
   PRECO: 'R$ 19,90'
@@ -735,13 +735,16 @@ async function telaMeus() {
     const validos = itens.map(i => i.token);
     ls.set('tcr:meus:' + S.slug, tokens.filter(t => validos.indexOf(t) >= 0));
     const rot = { confirmado: 'Confirmado', pendente: 'Aguardando', cancelado: 'Cancelado', concluido: 'Concluído', faltou: 'Não compareceu' };
-    const futuros = itens.filter(i => !i.passado && (i.status === 'confirmado' || i.status === 'pendente'));
-    const outros = itens.filter(i => futuros.indexOf(i) < 0);
+    const ord = (a, b) => String(a.quando || '').localeCompare(String(b.quando || ''));
+    const futuros = itens.filter(i => !i.passado && (i.status === 'confirmado' || i.status === 'pendente')).sort(ord);
+    const outros = itens.filter(i => futuros.indexOf(i) < 0).sort((a, b) => ord(b, a));
     const card = i => '<div class="ficha"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(i.servico) + '</b><span class="st ' + i.status + '">' + (rot[i.status] || i.status) + '</span></div>' +
       '<div class="l">' + ICO.clock + '<span>' + esc(cap(i.dataExtenso)) + ' às ' + esc(i.hora) + '</span></div>' +
       '<div class="l">' + ICO.user + '<span>' + esc(i.profissional) + '</span></div>' +
-      (i.podeCancelar ? '<button class="btn sec" style="margin-top:10px;color:var(--erro);background:#FDECEC" data-cancel="' + esc(i.token) + '">Cancelar agendamento</button>' :
-        (!i.passado && (i.status === 'confirmado' || i.status === 'pendente') ? '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">Para cancelar com menos de ' + i.prazoHoras + 'h de antecedência, fale com o estabelecimento.</p>' : '')) + '</div>';
+      (i.podeCancelar ? '<button class="btn sec" style="margin-top:10px;color:var(--erro);background:#fff;border:1.5px solid var(--erro)" data-cancel="' + esc(i.token) + '">Cancelar agendamento</button>' :
+        (!i.passado && (i.status === 'confirmado' || i.status === 'pendente') ?
+          (i.foneSalao ? '<a class="btn sec" style="margin-top:10px;color:var(--erro);background:#fff;border:1.5px solid var(--erro)" target="_blank" rel="noopener" href="https://wa.me/' + esc(i.foneSalao) + '?text=' + encodeURIComponent('Olá! Preciso cancelar meu horário: ' + i.servico + ' com ' + i.profissional + ', ' + cap(i.dataExtenso) + ' às ' + i.hora + '.') + '">Cancelar pelo WhatsApp</a>' : '') +
+          '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">Com menos de ' + i.prazoHoras + 'h de antecedência, o cancelamento é feito direto com o estabelecimento.</p>' : '')) + '</div>';
     $('#lista').innerHTML = (futuros.length ? '<div class="rotulo">Próximos</div>' + futuros.map(card).join('') : '<div class="vazio">Você não tem horários marcados.</div>') +
       (outros.length ? '<div class="rotulo" style="margin-top:24px">Anteriores</div>' + outros.slice(0, 10).map(card).join('') : '') +
       '<a class="btn" style="margin-top:20px" href="#agendar">Agendar outro horário</a>';
