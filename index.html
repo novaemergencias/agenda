@@ -287,7 +287,7 @@ const CFG = {
   API: 'https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec',
   MARCA: 'TCR Agenda',
   WHATSAPP_CONTATO: '5511998609804',   // seu número (página de vendas)
-  PRECO: 'R$ 19,90'
+  PRECO: 'R$ 29,90'
 };
 // ========================================================
 
@@ -715,8 +715,7 @@ function telaSucesso(r) {
     '<div class="l">' + ICO.user + '<span>' + esc(r.profissional) + (r.local ? ' · ' + esc(r.local) : '') + '</span></div>' +
     '<div class="l">' + ICO.clock + '<span>' + esc(cap(r.dataExtenso)) + ' às <b>' + esc(r.hora) + '</b></span></div>' +
     (r.endereco ? '<div class="l">' + ICO.pin + '<span>' + esc(r.endereco) + '</span></div>' : '') + '</div>' +
-    '<a class="btn" style="margin-top:18px" href="' + esc(r.gcal) + '" target="_blank" rel="noopener">Adicionar à minha agenda</a>' +
-    '<a class="btn sec" style="margin-top:10px" href="#meus">Ver meus agendamentos</a>' +
+    '<a class="btn" style="margin-top:18px" href="#meus">Ver meus agendamentos</a>' +
     '<button class="btn sec" style="margin-top:10px" id="inicio">Voltar ao início</button></div>';
   $('#inicio').onclick = () => { history.replaceState(null, '', location.pathname); rotear(); };
   window.scrollTo(0, 0);
@@ -735,13 +734,16 @@ async function telaMeus() {
     const validos = itens.map(i => i.token);
     ls.set('tcr:meus:' + S.slug, tokens.filter(t => validos.indexOf(t) >= 0));
     const rot = { confirmado: 'Confirmado', pendente: 'Aguardando', cancelado: 'Cancelado', concluido: 'Concluído', faltou: 'Não compareceu' };
-    const futuros = itens.filter(i => !i.passado && (i.status === 'confirmado' || i.status === 'pendente'));
-    const outros = itens.filter(i => futuros.indexOf(i) < 0);
+    const ord = (a, b) => String(a.quando || '').localeCompare(String(b.quando || ''));
+    const futuros = itens.filter(i => !i.passado && (i.status === 'confirmado' || i.status === 'pendente')).sort(ord);
+    const outros = itens.filter(i => futuros.indexOf(i) < 0).sort((a, b) => ord(b, a));
     const card = i => '<div class="ficha"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>' + esc(i.servico) + '</b><span class="st ' + i.status + '">' + (rot[i.status] || i.status) + '</span></div>' +
       '<div class="l">' + ICO.clock + '<span>' + esc(cap(i.dataExtenso)) + ' às ' + esc(i.hora) + '</span></div>' +
       '<div class="l">' + ICO.user + '<span>' + esc(i.profissional) + '</span></div>' +
-      (i.podeCancelar ? '<button class="btn sec" style="margin-top:10px;color:var(--erro);background:#FDECEC" data-cancel="' + esc(i.token) + '">Cancelar agendamento</button>' :
-        (!i.passado && (i.status === 'confirmado' || i.status === 'pendente') ? '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">Para cancelar com menos de ' + i.prazoHoras + 'h de antecedência, fale com o estabelecimento.</p>' : '')) + '</div>';
+      (i.podeCancelar ? '<button class="btn sec" style="margin-top:10px;color:var(--erro);background:#fff;border:1.5px solid var(--erro)" data-cancel="' + esc(i.token) + '">Cancelar agendamento</button>' :
+        (!i.passado && (i.status === 'confirmado' || i.status === 'pendente') ?
+          (i.foneSalao ? '<a class="btn sec" style="margin-top:10px;color:var(--erro);background:#fff;border:1.5px solid var(--erro)" target="_blank" rel="noopener" href="https://wa.me/' + esc(i.foneSalao) + '?text=' + encodeURIComponent('Olá! Preciso cancelar meu horário: ' + i.servico + ' com ' + i.profissional + ', ' + cap(i.dataExtenso) + ' às ' + i.hora + '.') + '">Cancelar pelo WhatsApp</a>' : '') +
+          '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">Com menos de ' + i.prazoHoras + 'h de antecedência, o cancelamento é feito direto com o estabelecimento.</p>' : '')) + '</div>';
     $('#lista').innerHTML = (futuros.length ? '<div class="rotulo">Próximos</div>' + futuros.map(card).join('') : '<div class="vazio">Você não tem horários marcados.</div>') +
       (outros.length ? '<div class="rotulo" style="margin-top:24px">Anteriores</div>' + outros.slice(0, 10).map(card).join('') : '') +
       '<a class="btn" style="margin-top:20px" href="#agendar">Agendar outro horário</a>';
@@ -817,7 +819,7 @@ function landing() {
       '<li>Confirmação e lembretes no WhatsApp*</li><li>Consulta e cancela os próprios agendamentos pelo link</li><li>Adiciona o horário à agenda do celular</li></ul>' +
       '<p class="ds" style="color:#71717A;font-size:13px;margin-top:14px">* Avisos no WhatsApp nos planos Studio, Pro e Rede.</p></div>' +
       '<div class="wa"><div class="bl"><em>Confirmação</em><br>✅ Olá, Mariana! Seu horário está <b>confirmado</b>: Corte + barba com Diego, terça 22/12 às 10:00.</div>' +
-      '<div class="bl"><em>Lembrete 24h antes</em><br>⏰ Amanhã às 10:00 você tem horário na Barbearia Navalha.</div>' +
+      '<div class="bl"><em>Lembrete 1h antes</em><br>⏰ Daqui a 1 hora, às 10:00, você tem horário na Barbearia Navalha.</div>' +
       '<div class="bl"><em>Lembrete 2h antes</em><br>💈 Faltam 2 horas! Precisa remarcar? É só tocar no link.</div></div></section>' +
 
     '<section class="sec"><h2>Uma agenda <em>com a sua cara</em></h2>' +
@@ -854,7 +856,7 @@ function landing() {
       '<div class="gratis-box"><span class="gratis">🎁 Teste grátis por 7 dias</span><p>Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia. <b>Sem taxa de adesão, sem fidelidade e a 1ª configuração é por nossa conta.</b></p>' +
       z('Quero testar', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '</div>' +
       '<div class="planos" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">' +
-      plano('Para quem atende sozinho', 'Freelancer', 'R$ 19,90', '/mês', '1 profissional', false,
+      plano('Para quem atende sozinho', 'Freelancer', 'R$ 29,90', '/mês', '1 profissional', false,
         ['Link de agendamento 24h', 'Site com a sua cara (logo, capa e cores)', 'Painel: agenda, clientes, serviços e preços', 'Folgas, feriados e recorrência'],
         ['Sem avisos no WhatsApp']) +
       plano('Para espaços pequenos', 'Studio', 'R$ 49,90', '/mês', 'Até 3 profissionais', true,
