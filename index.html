@@ -710,7 +710,12 @@ function telaSucesso(r) {
   S.passo = '';
   app.innerHTML = '<div class="corpo centro" style="padding-top:30px"><div class="selo ' + (pend ? 'pend' : 'ok') + '">' + (pend ? '…' : '✓') + '</div>' +
     '<h1 class="serif" style="font-size:26px">' + (pend ? 'Pedido enviado!' : 'Agendamento confirmado!') + '</h1>' +
-    '<p style="color:var(--sub);margin-top:6px">' + (pend ? 'Aguarde a confirmação do estabelecimento pelo WhatsApp.' : 'Você vai receber a confirmação no WhatsApp.') + '</p></div>' +
+    '<p style="color:var(--sub);margin-top:6px">' + (r.demo ? 'Esta é uma <b>demonstração</b>: nenhuma mensagem foi enviada.' : pend ? 'Aguarde a confirmação do estabelecimento pelo WhatsApp.' : 'Você vai receber a confirmação no WhatsApp.') + '</p></div>' +
+    (r.demo ? '<div class="corpo"><p style="font-size:13.5px;font-weight:700;margin:0 0 8px">📲 Na agenda oficial, seu cliente recebe no WhatsApp:</p>' +
+      '<div style="background:#E7FBE0;color:#111B21;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.45;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.12)">' +
+      esc(r.demo).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/_([^_\n]+)_/g, '<i>$1</i>').replace(/\n/g, '<br>') +
+      '<div style="text-align:right;font-size:11px;color:#667781;margin-top:4px">agora ✓✓</div></div>' +
+      '<p style="font-size:12.5px;color:var(--sub);margin-top:8px">E 1 hora antes do horário, um lembrete automático. O estabelecimento também é avisado de cada novo agendamento.</p></div>' : '') +
     '<div class="corpo"><div class="ficha" style="text-align:left"><div class="l">' + ICO.star + '<span><b>' + esc(r.servico) + '</b></span></div>' +
     '<div class="l">' + ICO.user + '<span>' + esc(r.profissional) + (r.local ? ' · ' + esc(r.local) : '') + '</span></div>' +
     '<div class="l">' + ICO.clock + '<span>' + esc(cap(r.dataExtenso)) + ' às <b>' + esc(r.hora) + '</b></span></div>' +
