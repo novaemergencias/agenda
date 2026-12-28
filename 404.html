@@ -287,6 +287,7 @@ const CFG = {
   API: 'https://script.google.com/macros/s/AKfycbxa-KsAo-iUNXeQrvj3lLfmlh2q4Cgeis7yDb6fiHebs86RqW0fWOVRpRx1NNneiBm5Ng/exec',
   MARCA: 'TCR Agenda',
   WHATSAPP_CONTATO: '5511998609804',   // seu número (página de vendas)
+  DEMO: 'teste',                       // agenda de demonstração usada na página de vendas
   PRECO: 'R$ 29,90'
 };
 // ========================================================
@@ -810,9 +811,9 @@ function landing() {
       '<span class="sel">✂️ Barbearias • Salões • Autônomos</span>' +
       '<h1>Sua agenda online,<br><em>aberta 24h por dia</em></h1>' +
       '<p class="l">Seu cliente escolhe o serviço, o profissional e o horário pelo celular, a qualquer hora. Você ganha um site com a sua cara e um painel completo para controlar tudo.</p>' +
-      '<div class="bts">' + z('🎁 Testar grátis por 7 dias', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div>' +
+      '<div class="bts">' + z('🎁 Testar grátis por 7 dias', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/' + CFG.DEMO + '">Ver demonstração</a></div>' +
       '<div class="mini-ok"><span>7 dias grátis</span><span>Sem taxa de adesão</span><span>Sem fidelidade</span><span>1ª configuração grátis</span></div>' +
-    '</div><div class="cel"><div class="tl"><iframe src="/barbearia" title="Demonstração" loading="lazy"></iframe></div>' +
+    '</div><div class="cel"><div class="tl"><iframe src="/' + CFG.DEMO + '" title="Demonstração" loading="lazy"></iframe></div>' +
       '<div class="bdg">🕐 24h • 7 dias</div><div class="bdg2"><b>✓</b> Confirmado no WhatsApp</div></div></section>' +
 
     '<section class="sec"><h2>Feito para <em>quem atende com hora marcada</em></h2>' +
@@ -894,7 +895,7 @@ function landing() {
         .map(x => '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>').join('') + '</div></section>' +
 
     '<section class="fim"><span class="gratis">🎁 Teste grátis por 7 dias</span><h2 style="margin-top:18px">Comece hoje com <em>a sua agenda online</em></h2><p class="l" style="margin:0 auto">Experimente sem compromisso e veja sua agenda trabalhando por você, 24h por dia.</p>' +
-      '<div class="bts">' + z('💬 Começar meu teste grátis', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/barbearia">Ver demonstração</a></div></section>' +
+      '<div class="bts">' + z('💬 Começar meu teste grátis', 'z', 'Olá! Quero testar o ' + CFG.MARCA + ' grátis por 7 dias.') + '<a class="bt s" href="/' + CFG.DEMO + '">Ver demonstração</a></div></section>' +
 
     '<footer><span>© ' + new Date().getFullYear() + ' TCR Agenda • TCR Control</span><span>WhatsApp (11) 99860-9804</span></footer>' +
     '</div></div>';
