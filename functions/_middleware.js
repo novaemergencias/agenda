@@ -31,10 +31,9 @@ export async function onRequest(ctx) {
   if (!d) return res;
   const e = d.estabelecimento || {};
   const nome = d.titulo || e.nome || 'Agenda online';
-  const unidade = (d.unidades || []).find(u => u.atual);
   return reescrever(res, {
-    titulo: nome + ' • Agende seu horário online',
-    descricao: [unidade && (d.unidades || []).length > 1 ? unidade.nome : '', e.endereco, e.descricao].filter(Boolean).join(' • ') || 'Agende seu horário online, 24h pelo celular.',
+    titulo: nome,
+    descricao: '🛎️ 𝑨𝒈𝒆𝒏𝒅𝒆 𝒔𝒆𝒖 𝒉𝒐𝒓𝒂𝒓𝒊𝒐 𝒐𝒏𝒍𝒊𝒏𝒆', // letras em negrito itálico (Unicode): a prévia do WhatsApp não aceita formatação
     imagem: d.logo ? imgTam(d.logo, 400) : (d.capa || ''),
     url: BASE + '/' + p0,
     manifesto: '/m/' + encodeURIComponent(p0) + '.webmanifest',
