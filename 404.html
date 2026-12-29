@@ -456,7 +456,7 @@ function telaHome() {
     capaHtml(p.capa) +
     '<div class="cab">' + logoHtml(p.logo, p.titulo) +
     '<h1 class="serif">' + esc(p.titulo) + '</h1>' +
-    '<p class="desc">' + esc(e.descricao || p.subtitulo || '') + '</p>' +
+    (e.descricao ? '<p class="desc">' + esc(e.descricao) + '</p>' : '') +
     (p.agora ? '<div class="chip-st' + (p.agora.aberto ? '' : ' fechado') + '"><i></i>' + esc(p.agora.texto) + '</div>' : '') +
     (unids.length > 1 ? '<div class="unids"><small>Escolha a unidade</small><div class="unids-g">' + unids.map(u =>
       '<a class="unid-b' + (u.atual ? ' on' : '') + '" href="/' + esc(u.slug) + '"><b>📍 ' + esc(u.nome) + '</b>' + (u.endereco ? '<span>' + esc(u.endereco) + '</span>' : '') + '</a>').join('') + '</div></div>' : '') +
