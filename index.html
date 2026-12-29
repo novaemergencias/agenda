@@ -52,6 +52,7 @@ section{padding:30px 20px 0}
 .serv .s{font-size:12.5px;color:var(--sub);margin-top:3px}
 .serv .p{text-align:right;font-weight:700;white-space:nowrap}
 .serv .p small{display:block;font-size:12.5px;font-weight:700;color:var(--cor-tx);margin-top:3px}
+.pessoa .unid-tag{display:block;margin-top:3px;font-size:11.5px;color:var(--cor-tx);font-weight:600}
 .equipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pessoa{background:var(--card);border-radius:18px;padding:16px;text-align:center}
 .av{width:64px;height:64px;border-radius:50%;background:var(--cor-s);color:var(--cor-tx);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin:0 auto}
@@ -444,6 +445,7 @@ function telaHome() {
   const servs = p.servicos.filter(s => S.cat === 'Todos' || (s.categoria || 'Serviços') === S.cat);
   const primeiro = {}; p.profissionais.forEach(x => { primeiro[x.id] = x.nome.split(' ')[0]; });
   const multi = p.profissionais.length > 1;
+  const equipe = (p.equipe && p.equipe.length) ? p.equipe : (multi ? p.profissionais : []);
   const hojeIdx = (new Date().getDay() + 6) % 7;
   const tokens = ls.get('tcr:meus:' + S.slug, []);
   const maps = e.endereco ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.endereco) : '';
@@ -482,8 +484,9 @@ function telaHome() {
         '<div class="c"><div class="t">' + esc(x.nome) + '</div>' + (x.descricao ? '<div class="d">' + esc(x.descricao) + '</div>' : '') +
         '<div class="pr">' + moeda(x.preco) + '</div><div class="qtd"></div></div></div>').join('') + '</div></section>' : '') +
 
-    (multi ? '<section><div class="sec-h"><h2 class="serif">Nossa equipe</h2></div><div class="equipe">' +
-      p.profissionais.map(x => '<div class="pessoa">' + avatar(x) + '<b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span></div>').join('') + '</div></section>' : '') +
+    (equipe.length > 1 ? '<section><div class="sec-h"><h2 class="serif">Nossa equipe</h2></div><div class="equipe">' +
+      equipe.map(x => '<div class="pessoa">' + avatar(x) + '<b>' + esc(x.nome) + '</b><span>' + esc(x.especialidade || '') + '</span>' +
+        (x.unidades && x.unidades.length ? '<span class="unid-tag">📍 ' + esc(x.unidades.join(' · ')) + '</span>' : '') + '</div>').join('') + '</div></section>' : '') +
 
     '<section id="onde"><div class="sec-h"><h2 class="serif">' + (unids.length > 1 ? 'Nossas unidades' : 'Onde estamos') + '</h2></div><div class="info">' +
       (unids.length > 1 ? unids.map(u => '<div class="unid-onde"><b>📍 ' + esc(u.nome) + (u.atual ? ' <small style="color:var(--cor-tx);font-weight:700">• você está aqui</small>' : '') + '</b>' + (u.endereco ? '<span>' + esc(u.endereco) + '</span>' : '') +
