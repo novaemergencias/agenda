@@ -18,8 +18,8 @@ export async function onRequest(ctx) {
   let res = await next();
   // rota do site (ex.: /radical, /c/abc123): entrega o index.html com status 200
   if (res.status === 404 && request.method === 'GET') {
-    const idx = await env.ASSETS.fetch(new Request(new URL('/index.html', url), request));
-    res = new Response(idx.body, { status: 200, headers: idx.headers });
+    const idx = await env.ASSETS.fetch(new URL('/', url).toString()); // (o Pages redireciona /index.html para /)
+    res = new Response(await idx.text(), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
   }
   if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
 
@@ -83,7 +83,7 @@ function reescrever(res, m) {
     .transform(new Response(res.body, { status: res.status, headers: semCacheHtml(res.headers) }));
 }
 
-function semCacheHtml(h) { const n = new Headers(h); n.set('cache-control', 'public, max-age=60'); return n; }
+function semCacheHtml(h) { const n = new Headers(h); n.delete('content-encoding'); n.delete('content-length'); n.delete('etag'); n.set('cache-control', 'public, max-age=60'); return n; }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
 async function manifesto(slug, ctx) {
