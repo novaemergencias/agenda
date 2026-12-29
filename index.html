@@ -932,6 +932,7 @@ function landing() {
     '<footer><span>© ' + new Date().getFullYear() + ' TCR Agenda • TCR Control</span><span>WhatsApp (11) 99860-9804</span></footer>' +
     '</div></div>';
 }
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
 </html>
